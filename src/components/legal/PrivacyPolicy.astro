@@ -11,7 +11,14 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const privacyPath = (locale: string): string => (locale === "en" ? "/privacy/" : `/${locale}/privacy/`);
-const sections = ["Email", "Rights", "Contact"] as const;
+const sections = ["Hosting", "Email", "Rights", "Contact"] as const;
+const hostingPolicies = [
+  {
+    labelKey: "privacy.linkGithub",
+    href: "https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection",
+  },
+  { labelKey: "privacy.linkCloudflare", href: "https://www.cloudflare.com/privacypolicy/" },
+] as const;
 ---
 
 <Layout lang={lang} title={`${t("privacy.title")} — Polinom.io`} description={t("privacy.intro")}>
@@ -26,6 +33,17 @@ const sections = ["Email", "Rights", "Contact"] as const;
           <>
             <h2>{t(`privacy.h2${section}`)}</h2>
             <p>{t(`privacy.p${section}`)}</p>
+            {section === "Hosting" && (
+              <ul>
+                {hostingPolicies.map(({ labelKey, href }) => (
+                  <li>
+                    <a href={href} rel="noopener">
+                      {t(labelKey)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </>
         ))
       }
