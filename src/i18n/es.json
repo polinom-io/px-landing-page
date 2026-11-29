@@ -98,17 +98,27 @@
   },
   "privacy": {
     "title": "Política de Privacidad",
-    "updated": "Última actualización: noviembre de 2026",
-    "intro": "Esta página explica qué información recopila Polinom.io cuando visitas este sitio, y por qué.",
+    "updated": "Versión 2 · Última actualización: [[TODO: fecha del merge]]",
+    "intro": "Esta página explica qué información trata Polinom.io cuando visitas este sitio o nos escribes, y por qué. Toda proviene directamente de ti: de tu visita o de los mensajes que nos envías.",
+    "h2Controller": "Responsable",
+    "pController": "El responsable del tratamiento es Polinom.io SpA, RUT 78.503.519-4, con domicilio en Juan de Dios Vial Correa 4220, Peñalolén, Región Metropolitana, Chile. Representante legal: [[TODO: representante legal]]. Para cualquier asunto sobre tus datos, escribe a privacy@polinom.io.",
     "h2Hosting": "Alojamiento y entrega",
     "pHosting": "Este sitio está alojado en GitHub Pages y se entrega a través de la red de Cloudflare. Cuando cargas una página, GitHub registra tu dirección IP por motivos de seguridad, y Cloudflare procesa tu dirección IP y datos de enrutamiento del tráfico para entregar la página y detectar y bloquear actividad maliciosa. Nosotros no agregamos analítica ni scripts de seguimiento, y no recibimos ni guardamos esos registros de solicitudes. Cada proveedor describe su tratamiento aquí:",
     "linkGithub": "GitHub Pages: recopilación de datos",
     "linkCloudflare": "Política de privacidad de Cloudflare",
+    "h2Cookies": "Cookies y almacenamiento local",
+    "pCookies": "Este sitio no instala cookies propias. Si Cloudflare considera sospechosa una solicitud y muestra un desafío de seguridad, al superarlo se instala la cookie cf_clearance, estrictamente necesaria para que no se te vuelva a desafiar; no se usa para analítica ni publicidad. Tu preferencia de modo claro u oscuro se guarda en el almacenamiento local de tu navegador y nunca sale de tu dispositivo.",
     "h2Email": "Correo electrónico",
-    "pEmail": "Si nos escribes directamente a hello@polinom.io, guardamos esa correspondencia para responderte y, cuando corresponda, hacer seguimiento sobre un posible proyecto. No agregamos tu correo a ninguna lista de marketing sin preguntarte antes.",
-    "h2Rights": "Tus opciones",
-    "pRights": "Puedes escribir a hello@polinom.io en cualquier momento para preguntar qué información tenemos sobre ti o solicitar que se elimine.",
+    "pEmail": "Si nos escribes a hello@polinom.io o privacy@polinom.io, guardamos esa correspondencia para responderte y, cuando corresponda, hacer seguimiento sobre un posible proyecto. Nuestro correo funciona sobre Google Workspace. No agregamos tu correo a ninguna lista de marketing sin preguntarte antes.",
+    "h2Basis": "Base legal y conservación",
+    "pBasis": "[[TODO: base legal y plazo de conservación de cada actividad, px-landing-page#20]]",
+    "h2Transfers": "Transferencias internacionales",
+    "pTransfers": "GitHub, Cloudflare y Google tratan estos datos en servidores fuera de Chile, incluidos Estados Unidos. [[TODO: nivel de protección de cada destino y garantías usadas]]",
+    "h2Security": "Seguridad",
+    "pSecurity": "El sitio se sirve solo por HTTPS (TLS 1.2 o superior), y el dominio usa DNSSEC. Es un sitio estático: no tiene formularios, cuentas de usuario ni base de datos, así que no guarda datos personales propios.",
+    "h2Rights": "Tus derechos",
+    "pRights": "Tienes derecho a acceder a tus datos, rectificarlos, suprimirlos, oponerte a su tratamiento, solicitar su portabilidad y pedir su bloqueo temporal. Para ejercer cualquiera de ellos, escribe a privacy@polinom.io. Respondemos dentro de 30 días corridos, plazo que puede extenderse una vez por otros 30. La rectificación, la supresión y la oposición son gratuitas, y el acceso es gratuito al menos una vez por trimestre. Si rechazamos tu solicitud o no respondemos a tiempo, puedes reclamar ante la Agencia de Protección de Datos Personales dentro de 30 días hábiles.",
     "h2Contact": "Preguntas",
-    "pContact": "Para cualquier duda sobre esta política, escribe a hello@polinom.io."
+    "pContact": "Para cualquier otra duda sobre esta política, escribe a privacy@polinom.io."
   }
 }
