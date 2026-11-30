@@ -107,7 +107,7 @@
     "linkGithub": "GitHub Pages: data collection",
     "linkCloudflare": "Cloudflare privacy policy",
     "h2Cookies": "Cookies and local storage",
-    "pCookies": "This site sets no cookies of its own. If Cloudflare flags a request as suspicious and shows a security challenge, passing it sets the cf_clearance cookie, which is strictly necessary so you aren't challenged again; it isn't used for analytics or advertising. Your light or dark mode choice is saved in your browser's local storage and never leaves your device.",
+    "pCookies": "This site sets no cookies of its own. If Cloudflare flags a request as suspicious and shows a security challenge, passing it sets the cf_clearance cookie for 30 minutes, which is strictly necessary so you aren't challenged again during that time; it isn't used for analytics or advertising. Your light or dark mode choice is saved in your browser's local storage and never leaves your device.",
     "h2Email": "Email",
     "pEmail": "If you write to hello@polinom.io or privacy@polinom.io, we keep that correspondence to respond to you and, where relevant, to follow up about a potential engagement. Our email runs on Google Workspace. We don't add your email to any marketing list without asking first.",
     "h2Basis": "Legal basis and retention",

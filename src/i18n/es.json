@@ -107,7 +107,7 @@
     "linkGithub": "GitHub Pages: recopilación de datos",
     "linkCloudflare": "Política de privacidad de Cloudflare",
     "h2Cookies": "Cookies y almacenamiento local",
-    "pCookies": "Este sitio no instala cookies propias. Si Cloudflare considera sospechosa una solicitud y muestra un desafío de seguridad, al superarlo se instala la cookie cf_clearance, estrictamente necesaria para que no se te vuelva a desafiar; no se usa para analítica ni publicidad. Tu preferencia de modo claro u oscuro se guarda en el almacenamiento local de tu navegador y nunca sale de tu dispositivo.",
+    "pCookies": "Este sitio no instala cookies propias. Si Cloudflare considera sospechosa una solicitud y muestra un desafío de seguridad, al superarlo se instala por 30 minutos la cookie cf_clearance, estrictamente necesaria para que no se te vuelva a desafiar durante ese tiempo; no se usa para analítica ni publicidad. Tu preferencia de modo claro u oscuro se guarda en el almacenamiento local de tu navegador y nunca sale de tu dispositivo.",
     "h2Email": "Correo electrónico",
     "pEmail": "Si nos escribes a hello@polinom.io o privacy@polinom.io, guardamos esa correspondencia para responderte y, cuando corresponda, hacer seguimiento sobre un posible proyecto. Nuestro correo funciona sobre Google Workspace. No agregamos tu correo a ninguna lista de marketing sin preguntarte antes.",
     "h2Basis": "Base legal y conservación",

@@ -63,6 +63,7 @@ for (const { label, lang, home, path, heading, footerLabel } of PAGES) {
       await page.goto(path);
       const policy = page.locator("main");
       await expect(policy).toContainText("cf_clearance");
+      await expect(policy).toContainText(/30 minutes|30 minutos/);
       await expect(policy).toContainText(/local storage|almacenamiento local/i);
     });
 
