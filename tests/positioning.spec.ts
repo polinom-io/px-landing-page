@@ -39,7 +39,7 @@ const LOCALES: LocaleCopy[] = [
     footerTerm: /secure software/i,
     title: "Polinom.io — Secure software consultancy",
     aiTerm: /AI agent/i,
-    replyTime: /within two weeks/i,
+    replyTime: /within 2 business days.*start within two weeks/i,
     droppedClaims: /Data & AI|growth|revenue|machine learning|\bML\b/i,
   },
   {
@@ -56,7 +56,7 @@ const LOCALES: LocaleCopy[] = [
     footerTerm: /software seguro/i,
     title: "Polinom.io — Consultoría de software seguro",
     aiTerm: /agentes de IA/i,
-    replyTime: /dentro de dos semanas/i,
+    replyTime: /en 2 días hábiles.*comenzar dentro de dos semanas/i,
     droppedClaims: /Datos e IA|crecimiento|ingresos|machine learning|\bML\b/i,
   },
 ];
