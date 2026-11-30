@@ -7,6 +7,8 @@ interface LocaleCopy {
   serviceTitles: string[];
   footerTerm: RegExp;
   droppedClaims: RegExp;
+  title: string;
+  aiTerm: RegExp;
 }
 
 const AGENT_PROOF = [
@@ -32,6 +34,8 @@ const LOCALES: LocaleCopy[] = [
       "Repository & Pipeline Governance",
     ],
     footerTerm: /secure software/i,
+    title: "Polinom.io — Secure software consultancy",
+    aiTerm: /AI agent/i,
     droppedClaims: /Data & AI|growth|revenue|machine learning|\bML\b/i,
   },
   {
@@ -46,6 +50,8 @@ const LOCALES: LocaleCopy[] = [
       "Gobierno de Repositorios y Pipelines",
     ],
     footerTerm: /software seguro/i,
+    title: "Polinom.io — Consultoría de software seguro",
+    aiTerm: /agentes de IA/i,
     droppedClaims: /Datos e IA|crecimiento|ingresos|machine learning|\bML\b/i,
   },
 ];
@@ -65,6 +71,16 @@ for (const locale of LOCALES) {
       await page.goto(locale.path);
       const description = (await metaDescription(page)) ?? "";
       for (const term of locale.heroTerms) expect(description).toMatch(term);
+    });
+
+    test("page title names the positioning", async ({ page }) => {
+      await page.goto(locale.path);
+      await expect(page).toHaveTitle(locale.title);
+    });
+
+    test("meta description includes AI agent governance", async ({ page }) => {
+      await page.goto(locale.path);
+      expect((await metaDescription(page)) ?? "").toMatch(locale.aiTerm);
     });
 
     test("services list the five offers in order", async ({ page }) => {
