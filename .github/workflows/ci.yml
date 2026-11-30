@@ -1,42 +1,63 @@
 name: CI
 
 on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
-  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # weekly pnpm audit
 
 permissions:
   contents: read
-  packages: read # install @polinom-io/px-ds-react from GitHub Packages
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  ci:
+    permissions:
+      contents: read
+      packages: read # @polinom-io/px-ds-react from GitHub Packages; required by ci-node
+    uses: polinom-io/px-workflows-public/.github/workflows/ci-node.yml@10e75fb3cb640fe4450bc03f89dec6a297648de0 # v0.7.0
+    with:
+      typecheck-script: check
+      lint-script: ""
+      test-script: "" # Playwright needs browsers; it runs in the validate job
+      build-script: build
+      github-packages: true
+
   validate:
     name: Validate types, locale files, build, and HTML
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read # @polinom-io/px-ds-react from GitHub Packages
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: ".nvmrc"
-          cache: "npm"
-          registry-url: "https://npm.pkg.github.com"
-          scope: "@polinom-io"
+          cache: "pnpm"
 
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Type-check Astro/TypeScript files
-        run: npm run check
+        run: pnpm check
 
       - name: Install Playwright's Chromium browser
-        run: npx playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Run Playwright tests
-        run: npm test
+        run: pnpm test
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
 
@@ -50,7 +71,7 @@ jobs:
         run: python3 scripts/check_design_tokens.py --self-test && python3 scripts/check_design_tokens.py
 
       - name: Build the site
-        run: npm run build
+        run: pnpm build
 
       - name: Install HTML validator
         run: pip install html5validator
@@ -60,7 +81,7 @@ jobs:
 
       - name: Upload Playwright report on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: playwright-report
           path: playwright-report/

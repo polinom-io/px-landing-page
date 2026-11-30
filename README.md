@@ -31,7 +31,9 @@ scripts/                 Python validation scripts, run in CI (see below)
 
 Node version is pinned in `.nvmrc` (currently the latest Node.js LTS). If
 you use [nvm](https://github.com/nvm-sh/nvm), run `nvm use` before the
-commands below; CI reads the same file via `node-version-file`.
+commands below; CI reads the same file via `node-version-file`. The package
+manager is pnpm, pinned in `package.json`'s `packageManager` field (run
+`corepack enable` once if `pnpm` isn't installed).
 
 The design system package `@polinom-io/px-ds-react` comes from GitHub
 Packages, which requires authentication even for public packages. `.npmrc`
@@ -44,11 +46,11 @@ package's "Manage Actions access" settings.
 
 ```bash
 export NODE_AUTH_TOKEN=<token with read:packages>
-npm install
-npm run dev       # http://localhost:4321, live reload
-npm run build     # outputs static site to dist/
-npm run preview   # serve the dist/ build locally
-npm run check     # Astro/TypeScript diagnostics
+pnpm install
+pnpm dev          # http://localhost:4321, live reload
+pnpm build        # outputs static site to dist/
+pnpm preview      # serve the dist/ build locally
+pnpm check        # Astro/TypeScript diagnostics
 ```
 
 ## Design
@@ -106,7 +108,7 @@ what TypeScript already checks structurally:
   literal colours, fonts, sizes, spacing, radius or shadows (layout block and
   `@media` breakpoints excepted). `--self-test` checks the rules themselves.
 
-Run them with `npm run check-locales` / `npm run check-i18n-keys`, or
+Run them with `pnpm check-locales` / `pnpm check-i18n-keys`, or
 `python3 scripts/<name>.py` directly.
 
 ### Browser tests (`tests/`)
@@ -121,12 +123,12 @@ flush against the edge on any screen narrower than ~1184px — masked on wide
 desktop windows by unrelated `max-width` auto-centering math).
 
 ```bash
-npx playwright install --with-deps chromium   # once, to fetch the browser
-npm test
+pnpm exec playwright install --with-deps chromium   # once, to fetch the browser
+pnpm test
 ```
 
 The suite drives its own dev server (`playwright.config.ts`'s `webServer`),
-so `npm run dev` doesn't need to be running first. One environment quirk:
+so `pnpm dev` doesn't need to be running first. One environment quirk:
 `astro dev`/`astro preview` auto-detach into the background when Astro
 detects an AI coding agent, which breaks Playwright's expectation that the
 server command stays in the foreground — the config sets
