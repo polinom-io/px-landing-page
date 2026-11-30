@@ -2,12 +2,12 @@ import { expect, test } from "@playwright/test";
 
 for (const path of ["/", "/es/"]) {
   test.describe(`px-ds components — ${path}`, () => {
-    test("services render as four px-ds Cards with exponent chips", async ({ page }) => {
+    test("services render as five px-ds Cards with exponent chips", async ({ page }) => {
       await page.goto(path);
       const cards = page.locator("#services .px-card");
-      await expect(cards).toHaveCount(4);
-      await expect(cards.locator(".px-card__exp")).toHaveCount(4);
-      await expect(cards.locator("h3.px-card__title")).toHaveCount(4);
+      await expect(cards).toHaveCount(5);
+      await expect(cards.locator(".px-card__exp")).toHaveCount(5);
+      await expect(cards.locator("h3.px-card__title")).toHaveCount(5);
       await expect(page.locator(".term-card")).toHaveCount(0);
     });
 

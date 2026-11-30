@@ -20,7 +20,16 @@ const terms = useDictionary(lang).services.terms;
     </div>
     <div class="terms-grid">
       {terms.map((term) => (
-        <Card exponent={term.degree} title={term.title}>{term.body}</Card>
+        <Card exponent={term.degree} title={term.title}>
+          {term.body}
+          {term.links.map((link, index) => (
+            <>
+              {" "}
+              <a href={link.href} rel="noopener">{link.label}</a>
+              {index < term.links.length - 1 ? "," : "."}
+            </>
+          ))}
+        </Card>
       ))}
     </div>
   </div>

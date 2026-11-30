@@ -7,11 +7,12 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const items = useDictionary(lang).stats.items;
+const { lead, items } = useDictionary(lang).stats;
 ---
 
 <section class="alt">
   <div class="wrap">
+    <p class="stats-lead">{lead}</p>
     <div class="stats-row">
       {items.map((stat) => <Stat value={stat.figure} label={stat.label} />)}
     </div>
