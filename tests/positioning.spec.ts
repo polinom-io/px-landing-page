@@ -9,12 +9,15 @@ interface LocaleCopy {
   droppedClaims: RegExp;
   title: string;
   aiTerm: RegExp;
+  replyTime: RegExp;
 }
 
 const AGENT_PROOF = [
   "https://github.com/polinom-io/px-repo-template-public/blob/main/AGENTS.md",
   "https://github.com/polinom-io/px-workflows-public/blob/main/.github/workflows/pr-standard.yml",
 ] as const;
+
+const CSSLP_BADGE = "https://www.credly.com/badges/5be31b3b-2b21-4cd2-bc73-ac408b46d4f9";
 
 const PROOF_REPOS = [
   "https://github.com/polinom-io/px-workflows-public",
@@ -36,6 +39,7 @@ const LOCALES: LocaleCopy[] = [
     footerTerm: /secure software/i,
     title: "Polinom.io — Secure software consultancy",
     aiTerm: /AI agent/i,
+    replyTime: /within two weeks/i,
     droppedClaims: /Data & AI|growth|revenue|machine learning|\bML\b/i,
   },
   {
@@ -52,6 +56,7 @@ const LOCALES: LocaleCopy[] = [
     footerTerm: /software seguro/i,
     title: "Polinom.io — Consultoría de software seguro",
     aiTerm: /agentes de IA/i,
+    replyTime: /dentro de dos semanas/i,
     droppedClaims: /Datos e IA|crecimiento|ingresos|machine learning|\bML\b/i,
   },
 ];
@@ -100,6 +105,18 @@ for (const locale of LOCALES) {
       for (const href of AGENT_PROOF) {
         await expect(page.locator(`#services a[href="${href}"]`)).toHaveCount(1);
       }
+    });
+
+    test("CSSLP links to its public verification", async ({ page }) => {
+      await page.goto(locale.path);
+      const badge = page.locator(`#approach a[href="${CSSLP_BADGE}"]`);
+      await expect(badge).toHaveCount(1);
+      await expect(badge).toContainText("CSSLP");
+    });
+
+    test("contact states the reply time", async ({ page }) => {
+      await page.goto(locale.path);
+      await expect(page.locator("#contact")).toContainText(locale.replyTime);
     });
 
     test("footer states the positioning", async ({ page }) => {

@@ -8,6 +8,9 @@ interface Props {
 
 const { lang, t } = Astro.props;
 const card = useDictionary(lang).approach.card;
+const CREDENTIAL_LABEL = "CSSLP";
+const CREDENTIAL_HREF = "https://www.credly.com/badges/5be31b3b-2b21-4cd2-bc73-ac408b46d4f9";
+const [beforeCredential, afterCredential] = t("approach.p1").split(CREDENTIAL_LABEL);
 ---
 
 <section id="approach">
@@ -15,7 +18,9 @@ const card = useDictionary(lang).approach.card;
     <div>
       <span class="eyebrow">{t("approach.eyebrow")}</span>
       <h2>{t("approach.h2")}</h2>
-      <p class="lede">{t("approach.p1")}</p>
+      <p class="lede">
+        {beforeCredential}<a href={CREDENTIAL_HREF} rel="noopener">{CREDENTIAL_LABEL}</a>{afterCredential}
+      </p>
       <p class="lede">{t("approach.p2")}</p>
     </div>
     <div class="approach-card">
