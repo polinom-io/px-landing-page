@@ -44,9 +44,14 @@ jobs:
           node-version-file: ".nvmrc"
           cache: "pnpm"
 
-      - run: pnpm install --frozen-lockfile
+      - name: Authenticate to GitHub Packages
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # pnpm 12 reads credentials only from the user config, never from the repo's .npmrc.
+          echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> ~/.npmrc
+
+      - run: pnpm install --frozen-lockfile
 
       - name: Type-check Astro/TypeScript files
         run: pnpm check

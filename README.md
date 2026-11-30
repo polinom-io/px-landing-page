@@ -37,15 +37,16 @@ manager is pnpm, pinned in `package.json`'s `packageManager` field (run
 
 The design system package `@polinom-io/px-ds-react` comes from GitHub
 Packages, which requires authentication even for public packages. `.npmrc`
-maps the `@polinom-io` scope and reads the token from `NODE_AUTH_TOKEN`; it
-never holds the value. Locally, use a token that only has `read:packages`
-(a classic token: fine-grained tokens don't support GitHub Packages) and
-export it in your shell before installing. CI and deploy use the workflow's
-`GITHUB_TOKEN` with `packages: read`. The repository has Read access in the
-package's "Manage Actions access" settings.
+maps the `@polinom-io` scope to that registry and holds no credentials:
+pnpm 12 reads credentials only from your user config (`~/.npmrc`), never
+from the repo. Locally, use a token that only has `read:packages` (a
+classic token: fine-grained tokens don't support GitHub Packages) and add it
+to `~/.npmrc` once. CI and deploy write the workflow's `GITHUB_TOKEN` (with
+`packages: read`) to the runner's `~/.npmrc`. The repository has Read access
+in the package's "Manage Actions access" settings.
 
 ```bash
-export NODE_AUTH_TOKEN=<token with read:packages>
+# once: append //npm.pkg.github.com/:_authToken=<token with read:packages> to ~/.npmrc
 pnpm install
 pnpm dev          # http://localhost:4321, live reload
 pnpm build        # outputs static site to dist/
