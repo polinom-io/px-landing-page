@@ -4,7 +4,7 @@
   },
   "meta": {
     "title": "Polinom.io",
-    "description": "Technology consultancy that decomposes business challenges into strategy, engineering, data, and execution."
+    "description": "Secure software consultancy: secure SDLC audits, OWASP MASVS mobile app audits, secure mobile development and pipeline governance, built on experience with regulated, audited products."
   },
   "nav": {
     "approach": "Approach",
@@ -20,56 +20,58 @@
     "switchLabel": "Switch to Spanish"
   },
   "hero": {
-    "eyebrow": "Technology Consultancy",
-    "h1": "Business growth has a closed-form solution.",
-    "dek": "Polinom.io combines strategy, engineering, data, and execution into a single equation for your business — then solves it. No guesswork, no black boxes: every term is accountable to a result.",
+    "eyebrow": "Secure Software Consultancy",
+    "h1": "Mobile and web software that holds up to an audit.",
+    "dek": "Polinom.io helps companies build mobile and web products that pass security reviews and audits, using what we learned building highly regulated products. Security is a term in the equation from the first requirement, not a patch after the findings.",
     "equation": {
-      "prefix": "P(business)",
-      "strategy": "Strategy",
-      "engineering": "Engineering",
-      "data": "Data",
-      "execution": "Execution"
+      "prefix": "P(audit-ready)",
+      "design": "Design",
+      "build": "Build",
+      "test": "Test",
+      "operate": "Operate"
     },
     "ctaPrimary": "Start a project",
     "ctaGhost": "See our approach"
   },
   "approach": {
     "eyebrow": "Approach",
-    "h2": "Every business problem decomposes into terms.",
-    "p1": "Most consultancies sell you one term at a time — a strategy deck, a dev shop, a data team — and leave you to integrate the rest. We build the whole polynomial: the compounding combination of decisions that actually moves revenue, margin, and speed.",
-    "p2": "We start by defining your variables — the real constraints of your market, stack, and team — then fit coefficients to them: how much weight strategy carries versus engineering versus data, for your business specifically. The result isn't a template. It's a function tuned to you.",
+    "h2": "Security is a term in the equation, not a phase at the end.",
+    "p1": "Polinom.io is led by Mario Espinoza, CSSLP (ISC2). Before founding it, he was Mobile Tribe Engineering Manager and Mobile Guild SME at Equifax, a founding member of its Mobile Center of Excellence, and the author of its global mobile development policy: OWASP MASVS, with a secure, automated and auditable development lifecycle.",
+    "p2": "He led US federally mandated apps through annual audits and designed remediation practices for audit findings across the US and Latin America. We bring the same method to your product: clear requirements, findings you can act on, and evidence an auditor can check.",
     "card": {
-      "solvedFor": "// solved for",
-      "strategy": { "label": "strategy", "value": "market position, roadmap" },
-      "engineering": { "label": "engineering", "value": "architecture, delivery" },
-      "data": { "label": "data", "value": "pipelines, ML, decisioning" },
-      "execution": { "label": "execution", "value": "shipped, measured, iterated" },
-      "degree": { "prefix": "// degree of the polynomial =", "value": "complexity of your business" }
+      "solvedFor": "// audited across the lifecycle",
+      "requirements": { "label": "requirements", "value": "security and compliance needs" },
+      "design": { "label": "design", "value": "architecture, threat model" },
+      "build": { "label": "build", "value": "code, tests, reviews" },
+      "release": { "label": "release", "value": "pipeline, operations, supply chain" },
+      "degree": { "prefix": "// degree of the polynomial =", "value": "regulatory scope of your product" }
     }
   },
   "services": {
     "eyebrow": "Services",
-    "h2": "Four terms, one equation.",
-    "p": "Each engagement draws on some or all four terms — weighted to where your business needs the most help.",
+    "h2": "Five terms, one secure lifecycle.",
+    "p": "Each engagement uses some or all five terms, weighted to where your product carries the most risk.",
     "terms": [
-      { "degree": "x³", "title": "Strategy & Advisory", "body": "Technology roadmaps, build-vs-buy calls, and operating models tied to a P&L, not a slide deck." },
-      { "degree": "x²", "title": "Software Engineering", "body": "Product builds, platform modernization, and systems architecture designed to outlast the next funding round." },
-      { "degree": "x¹", "title": "Data & AI", "body": "Pipelines, applied ML, and decision systems that turn your operational data into a compounding asset." },
-      { "degree": "x⁰", "title": "Execution & Delivery", "body": "The constant term — always present. Embedded delivery teams that ship, monitor, and keep the solution correct." }
+      { "degree": "x⁴", "title": "Secure SDLC Audits & Advisory", "body": "Audits and advice across the CSSLP domains: requirements, architecture and design, implementation, testing, deployment and operations, and supply chain.", "links": [] },
+      { "degree": "x³", "title": "Mobile App Audits", "body": "Audits aligned with OWASP MASVS and MASTG, delivered as clear findings and a remediation plan your team can follow.", "links": [] },
+      { "degree": "x²", "title": "Secure Mobile Development", "body": "Flutter, iOS and Android apps built securely, from architecture to store release.", "links": [] },
+      { "degree": "x¹", "title": "AI and Agentic Governance", "body": "Security controls for teams adopting AI agents: what context agents get, how their output is reviewed and audited, and what data never reaches them. We run our own work this way:", "links": [{ "label": "shared agent context (AGENTS.md)", "href": "https://github.com/polinom-io/px-repo-template-public/blob/main/AGENTS.md" }, { "label": "the pull request standard every agent change must meet", "href": "https://github.com/polinom-io/px-workflows-public/blob/main/.github/workflows/pr-standard.yml" }] },
+      { "degree": "x⁰", "title": "Repository & Pipeline Governance", "body": "The constant term. Repositories and CI pipelines with secret scanning (gitleaks), dependency scanning (OSV-Scanner), SHA-pinned actions and signed commits. Ours are public:", "links": [{ "label": "px-workflows-public", "href": "https://github.com/polinom-io/px-workflows-public" }, { "label": "px-repo-template-public", "href": "https://github.com/polinom-io/px-repo-template-public" }] }
     ]
   },
   "process": {
     "eyebrow": "Process",
-    "h2": "How we solve for growth.",
-    "p": "The same four-step method underlies every engagement, scaled to the size of your equation.",
+    "h2": "How we take a product to audit-ready.",
+    "p": "The same four steps underlie every engagement, scaled to your product and its regulations.",
     "steps": [
-      { "num": "Define the variables", "title": "Discover", "body": "Stakeholder interviews, systems audit, and market constraints mapped before a single coefficient is set." },
-      { "num": "Fit the model", "title": "Design", "body": "Strategy and architecture weighted to your actual data, team, and timeline — not a generic playbook." },
-      { "num": "Engineer the solution", "title": "Build", "body": "Embedded engineers and data specialists ship in short, reviewable increments alongside your team." },
-      { "num": "Deploy & differentiate", "title": "Scale", "body": "Launch, instrument, and iterate — so the curve keeps rising after the engagement ends." }
+      { "num": "Define the scope", "title": "Scope", "body": "We map the product, its data, its regulations and the audits it has to pass before we look at any code." },
+      { "num": "Measure the risk", "title": "Assess", "body": "We review requirements, architecture, code and pipelines against CSSLP practices and OWASP MASVS, and record each finding with its evidence." },
+      { "num": "Fix what matters first", "title": "Remediate", "body": "A remediation plan ordered by risk, with your team or with us doing the work in short, reviewable changes." },
+      { "num": "Prove it", "title": "Verify", "body": "We check each fix and leave the evidence and automated controls in place, so the next audit finds the evidence ready." }
     ]
   },
   "stats": {
+    "lead": "This site follows the practices we audit, and you can check each figure:",
     "items": [
       { "figure": "100", "label": "Lighthouse score in all four categories, measured on production" },
       { "figure": "100%", "label": "Changes merged through a pull request with signed commits" },
@@ -77,11 +79,11 @@
     ]
   },
   "contact": {
-    "h2": "Let’s solve for growth.",
-    "note": "Engagements typically begin within two weeks."
+    "h2": "Let’s get your product audit-ready.",
+    "note": "Tell us about your app, your pipeline or the audit you have coming up."
   },
   "footer": {
-    "copyright": "© 2026 Polinom.io — technology consultancy.",
+    "copyright": "© 2026 Polinom.io — secure software consultancy.",
     "privacy": "Privacy"
   },
   "notFound": {
@@ -92,7 +94,7 @@
   "blog": {
     "eyebrow": "// notes",
     "indexTitle": "Blog",
-    "indexDescription": "Notes on strategy, engineering, data and execution from the Polinom.io team.",
+    "indexDescription": "Notes on secure software, mobile development and audits from Polinom.io.",
     "emptyState": "No posts yet.",
     "backToBlog": "← All posts"
   },
