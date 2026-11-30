@@ -101,7 +101,7 @@
     "updated": "Version 2 · Last updated: [[TODO: merge date]]",
     "intro": "This page explains what information Polinom.io processes when you visit this site or write to us, and why. All of it comes directly from you: from your visit or from the messages you send.",
     "h2Controller": "Who is responsible",
-    "pController": "The data controller is Polinom.io SpA, RUT 78.503.519-4, Juan de Dios Vial Correa 4220, Peñalolén, Región Metropolitana, Chile. Legal representative: [[TODO: legal representative]]. For anything about your data, write to privacy@polinom.io.",
+    "pController": "The data controller is Polinom.io SpA, RUT 78.503.519-4, Juan de Dios Vial Correa 4220, Peñalolén, Región Metropolitana, Chile. Legal representative: Mario Andrés Espinoza Soto. For anything about your data, write to privacy@polinom.io.",
     "h2Hosting": "Hosting and delivery",
     "pHosting": "This site is hosted on GitHub Pages and delivered through Cloudflare's network. When you load a page, GitHub logs your IP address for security purposes, and Cloudflare processes your IP address and traffic routing data to deliver the page and to detect and block malicious activity. We don't add analytics or tracking scripts on top of this, and we don't receive or keep these request logs ourselves. Each provider describes its processing here:",
     "linkGithub": "GitHub Pages: data collection",

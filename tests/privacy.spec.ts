@@ -7,6 +7,7 @@ const PAGES = [
 
 const SECTION_COUNT = 9;
 const PRIVACY_EMAIL = "privacy@polinom.io";
+const LEGAL_REPRESENTATIVE = "Mario Andrés Espinoza Soto";
 
 for (const { label, lang, home, path, heading, footerLabel } of PAGES) {
   test.describe(`Privacy policy — ${label}`, () => {
@@ -39,6 +40,11 @@ for (const { label, lang, home, path, heading, footerLabel } of PAGES) {
       await expect(policy).toContainText("78.503.519-4");
       await expect(policy).toContainText("Peñalolén");
       await expect(policy.locator(`a[href="mailto:${PRIVACY_EMAIL}"]`)).not.toHaveCount(0);
+    });
+
+    test("names the legal representative", async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator("main")).toContainText(LEGAL_REPRESENTATIVE);
     });
 
     test("lists the art. 4 rights, the deadlines and the complaint route", async ({ page }) => {
