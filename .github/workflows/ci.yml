@@ -79,7 +79,7 @@ jobs:
         run: pnpm build
 
       - name: Install HTML validator
-        run: pip install html5validator
+        run: pip install html5validator==0.4.2
 
       - name: Validate built HTML against the HTML5 spec
         run: html5validator --root dist --match "*.html"
