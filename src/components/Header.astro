@@ -32,7 +32,7 @@ const sectionHref = (id: string): string => (onHome ? `#${id}` : `${homeHref}#${
       <a href={lang === "en" ? "/blog/" : `/${lang}/blog/`}>{t("nav.blog")}</a>
     </nav>
     <div class="toggle-group">
-      <a class="lang-toggle" href={targetHref} aria-label={t("lang.switchLabel")}>
+      <a class="lang-toggle" href={targetHref} aria-label={`${target.toUpperCase()}, ${t("lang.switchLabel")}`}>
         <span class="lang-flag" aria-hidden="true">{flags[target]}</span>{target.toUpperCase()}
       </a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label={t("theme.toggleLabel")}>
