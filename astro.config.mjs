@@ -12,5 +12,8 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
+  // No syntax highlighting: Shiki writes theme colours inline, outside px-ds.
+  // Code blocks are styled only with px-ds tokens (see .blog-post pre).
+  markdown: { syntaxHighlight: false },
   integrations: [mdx(), react(), sitemap()],
 });
