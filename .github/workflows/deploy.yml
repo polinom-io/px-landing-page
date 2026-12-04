@@ -82,7 +82,8 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: validate
-    runs-on: ubuntu-latest
+    # Only publishes the artifact built by validate: no build, no tools, no Docker.
+    runs-on: ubuntu-slim
     permissions:
       pages: write
       id-token: write
