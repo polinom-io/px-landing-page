@@ -201,8 +201,8 @@ importers:
         specifier: ^1.63.0
         version: 1.63.0
       '@polinom-io/px-ds-react':
-        specifier: 0.2.2
-        version: 0.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.1.1
+        version: 1.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -705,8 +705,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@polinom-io/px-ds-react@0.2.2':
-    resolution: {integrity: sha512-NG6ARW21tuEtvQrpjriAk6ZuUgEQEMjKM1N4ZOJ9mUV9Iv3pxotZF+B6XbmLqWGq8NYT+eR5A/QXdSmwY89RaA==, tarball: https://npm.pkg.github.com/download/@polinom-io/px-ds-react/0.2.2/f1e4b66737efa6cae525f763664ce3a52023685e}
+  '@polinom-io/px-ds-react@1.1.1':
+    resolution: {integrity: sha512-0uwapImITeN7X6iRYGXMh5lzOAYuXbSFKqUF7RIX3D06NmYmTNDu5JdmqvqTOTEYPrIUGYelz47XI34Jeo3Bcg==, tarball: https://npm.pkg.github.com/download/@polinom-io/px-ds-react/1.1.1/a361461d88b0cf811fb210af316dc8a6e8e038fd}
     engines: {node: '>=22'}
     peerDependencies:
       react: '>=18.3 <20'
@@ -1897,16 +1897,22 @@ packages:
     resolution: {integrity: sha512-9K2k72s4n7rV9s4bX0MyjbX9iBribvKZbBJKuEmTCZfeWJXs6Yh7bGpY4eoc7UufAjvpheBqwyZCOIPBvxCv0A==}
     peerDependencies:
       '@volar/language-service': ~2.4.0
+      typescript: '*'
     peerDependenciesMeta:
       '@volar/language-service':
+        optional: true
+      typescript:
         optional: true
 
   volar-service-typescript@0.0.71:
     resolution: {integrity: sha512-yTtM/BVT6hoyEYnDtaCyAtNhdNeS/mhTTABlBOdw3NNiRBUin3IznFJpgfjer4c6RYopiPjjQjc9VFhxVl1mLw==}
     peerDependencies:
       '@volar/language-service': ~2.4.0
+      typescript: '*'
     peerDependenciesMeta:
       '@volar/language-service':
+        optional: true
+      typescript:
         optional: true
 
   volar-service-yaml@0.0.71:
@@ -2095,8 +2101,8 @@ snapshots:
       volar-service-emmet: 0.0.71(@volar/language-service@2.4.28)
       volar-service-html: 0.0.71(@volar/language-service@2.4.28)
       volar-service-prettier: 0.0.71(@volar/language-service@2.4.28)(prettier@3.9.6)
-      volar-service-typescript: 0.0.71(@volar/language-service@2.4.28)
-      volar-service-typescript-twoslash-queries: 0.0.71(@volar/language-service@2.4.28)
+      volar-service-typescript: 0.0.71(@volar/language-service@2.4.28)(typescript@5.9.3)
+      volar-service-typescript-twoslash-queries: 0.0.71(@volar/language-service@2.4.28)(typescript@5.9.3)
       volar-service-yaml: 0.0.71(@volar/language-service@2.4.28)
       vscode-html-languageservice: 5.6.2
       vscode-uri: 3.2.0
@@ -2465,7 +2471,7 @@ snapshots:
     dependencies:
       playwright: 1.63.0
 
-  '@polinom-io/px-ds-react@0.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@polinom-io/px-ds-react@1.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -3565,13 +3571,14 @@ snapshots:
       '@volar/language-service': 2.4.28
       prettier: 3.9.6
 
-  volar-service-typescript-twoslash-queries@0.0.71(@volar/language-service@2.4.28):
+  volar-service-typescript-twoslash-queries@0.0.71(@volar/language-service@2.4.28)(typescript@5.9.3):
     dependencies:
       vscode-uri: 3.2.0
     optionalDependencies:
       '@volar/language-service': 2.4.28
+      typescript: 5.9.3
 
-  volar-service-typescript@0.0.71(@volar/language-service@2.4.28):
+  volar-service-typescript@0.0.71(@volar/language-service@2.4.28)(typescript@5.9.3):
     dependencies:
       path-browserify: 1.0.1
       semver: 7.8.5
@@ -3581,6 +3588,7 @@ snapshots:
       vscode-uri: 3.2.0
     optionalDependencies:
       '@volar/language-service': 2.4.28
+      typescript: 5.9.3
 
   volar-service-yaml@0.0.71(@volar/language-service@2.4.28):
     dependencies:

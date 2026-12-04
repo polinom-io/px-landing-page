@@ -20,7 +20,7 @@
     "@astrojs/react": "7.1.9",
     "@astrojs/sitemap": "3.7.6",
     "@playwright/test": "^1.63.0",
-    "@polinom-io/px-ds-react": "0.2.2",
+    "@polinom-io/px-ds-react": "1.1.1",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "astro": "7.4.13",

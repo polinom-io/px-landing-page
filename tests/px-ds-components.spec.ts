@@ -31,3 +31,21 @@ test("the curve's end dot stays inside the viewport", async ({ page }) => {
   // bleed it reaches ~0.5px past the edge; anything beyond 1px is a real clip.
   expect(box!.x + box!.width).toBeLessThanOrEqual(1281);
 });
+
+test.describe("Service cards with links", () => {
+  for (const path of ["/", "/es/"]) {
+    test(`links sit inline in the body px-ds Card renders on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const bodies = await page
+        .locator("#services .px-card")
+        .evaluateAll((cards) => cards.map((card) => card.querySelectorAll(".px-card__body").length));
+      // Card (px-ds 1.1.1+) wraps mixed children in exactly one body; no local wrapper.
+      for (const count of bodies) expect(count).toBe(1);
+      const linkParents = await page
+        .locator("#services .px-card a")
+        .evaluateAll((links) => links.map((link) => link.closest(".px-card__body")?.tagName ?? ""));
+      expect(linkParents.length).toBeGreaterThan(0);
+      for (const tagName of linkParents) expect(tagName).toBe("DIV");
+    });
+  }
+});
