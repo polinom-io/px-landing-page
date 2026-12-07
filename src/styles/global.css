@@ -412,7 +412,7 @@ section.alt {
 /* ---------- Services / terms ---------- */
 .terms-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-5);
 }
 
@@ -489,6 +489,12 @@ section.alt {
 }
 
 /* ---------- Stats ---------- */
+.stats-lead {
+  font: var(--text-body-lg);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-6);
+}
+
 .stats-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -637,6 +643,7 @@ footer {
 .blog-post pre {
   font: var(--text-code-md);
   background: var(--color-surface-sunken);
+  color: var(--color-text-default);
   border-radius: var(--radius-md);
   padding: var(--space-4);
   overflow-x: auto;

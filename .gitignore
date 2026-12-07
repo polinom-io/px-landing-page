@@ -1,31 +1,69 @@
-# OS
+# --- macOS ---
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.DocumentRevisions-V100
+.TemporaryItems
 
-# Astro / Node build output and dependencies
+# --- Astro / Node build output and dependencies ---
 node_modules/
 dist/
 .astro/
 
-# Logs
+# --- Logs ---
 logs
 *.log
 npm-debug.log*
+pnpm-debug.log*
 
-# Runtime data
+# --- Runtime data ---
 pids
 *.pid
 *.seed
 
-# Coverage
+# --- Coverage ---
 coverage
 .nyc_output
 
-# Playwright
+# --- Playwright ---
 test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
 
-# Misc
+# --- Misc ---
 .npm
 .node_repl_history
+
+# --- Claude Code (local only) ---
+.claude/settings.local.json
+.claude/worktrees/
+
+# --- Secrets and sensitive data (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+id_rsa*
+id_ed25519*
+credentials.json
+service-account*.json
+google-services.json
+GoogleService-Info.plist
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+# Personal data exports: use synthetic fixtures instead
+*.sql.gz
+*.dump

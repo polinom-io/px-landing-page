@@ -31,24 +31,28 @@ scripts/                 Python validation scripts, run in CI (see below)
 
 Node version is pinned in `.nvmrc` (currently the latest Node.js LTS). If
 you use [nvm](https://github.com/nvm-sh/nvm), run `nvm use` before the
-commands below; CI reads the same file via `node-version-file`.
+commands below; CI reads the same file via `node-version-file`. The package
+manager is pnpm, pinned in `package.json`'s `packageManager` field (run
+`corepack enable` once if `pnpm` isn't installed).
 
 The design system package `@polinom-io/px-ds-react` comes from GitHub
 Packages, which requires authentication even for public packages. `.npmrc`
-maps the `@polinom-io` scope and reads the token from `NODE_AUTH_TOKEN`; it
-never holds the value. Locally, use a token that only has `read:packages`
-(a classic token: fine-grained tokens don't support GitHub Packages) and
-export it in your shell before installing. CI and deploy use the workflow's
-`GITHUB_TOKEN` with `packages: read`. The repository has Read access in the
-package's "Manage Actions access" settings.
+maps the `@polinom-io` scope to that registry and holds no credentials:
+pnpm 12 reads credentials only from your user config (`~/.npmrc`), never
+from the repo. Locally, pass your GitHub CLI token to pnpm per command
+(below); no personal access token is needed. Classic tokens are refused by
+the organization's token policy. CI and deploy write the workflow's
+`GITHUB_TOKEN` (with `packages: read`) to the runner's `~/.npmrc`. The repository has Read access
+in the package's "Manage Actions access" settings.
 
 ```bash
-export NODE_AUTH_TOKEN=<token with read:packages>
-npm install
-npm run dev       # http://localhost:4321, live reload
-npm run build     # outputs static site to dist/
-npm run preview   # serve the dist/ build locally
-npm run check     # Astro/TypeScript diagnostics
+# once: gh auth refresh -s read:packages
+# once: append the line //npm.pkg.github.com/:_authToken=${NPM_TOKEN} to ~/.npmrc
+NPM_TOKEN="$(gh auth token)" pnpm install   # also for pnpm add / update
+pnpm dev          # http://localhost:4321, live reload
+pnpm build        # outputs static site to dist/
+pnpm preview      # serve the dist/ build locally
+pnpm check        # Astro/TypeScript diagnostics
 ```
 
 ## Design
@@ -106,7 +110,7 @@ what TypeScript already checks structurally:
   literal colours, fonts, sizes, spacing, radius or shadows (layout block and
   `@media` breakpoints excepted). `--self-test` checks the rules themselves.
 
-Run them with `npm run check-locales` / `npm run check-i18n-keys`, or
+Run them with `pnpm check-locales` / `pnpm check-i18n-keys`, or
 `python3 scripts/<name>.py` directly.
 
 ### Browser tests (`tests/`)
@@ -121,12 +125,12 @@ flush against the edge on any screen narrower than ~1184px — masked on wide
 desktop windows by unrelated `max-width` auto-centering math).
 
 ```bash
-npx playwright install --with-deps chromium   # once, to fetch the browser
-npm test
+pnpm exec playwright install --with-deps chromium   # once, to fetch the browser
+pnpm test
 ```
 
 The suite drives its own dev server (`playwright.config.ts`'s `webServer`),
-so `npm run dev` doesn't need to be running first. One environment quirk:
+so `pnpm dev` doesn't need to be running first. One environment quirk:
 `astro dev`/`astro preview` auto-detach into the background when Astro
 detects an AI coding agent, which breaks Playwright's expectation that the
 server command stays in the foreground — the config sets

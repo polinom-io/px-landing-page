@@ -13,14 +13,14 @@ GitHub Pages once the Astro build produces `dist/`.
 
 ### `workflows/ci.yml` — runs on every push and pull request
 
-1. **`npm run check`** (`astro check`) — TypeScript/Astro diagnostics. This
+1. **`pnpm check`** (`astro check`) — TypeScript/Astro diagnostics. This
    is also what catches structural mismatches in the data accessed directly
    off `useDictionary()` (`services.terms`, `process.steps`,
    `approach.card`, `stats.items`) — that data isn't string-keyed, so it
    can't be grepped, but `useDictionary()`'s return type comes straight from
    the `en.json`/`es.json` imports, so a shape mismatch between the two
    locale files fails the build here.
-2. **`npm test`** (Playwright, `tests/`) — real rendered-layout checks that
+2. **`pnpm test`** (Playwright, `tests/`) — real rendered-layout checks that
    `astro check` can't see, e.g. whether the header actually keeps a margin
    from the viewport edge at mobile widths. Runs against `astro dev` (with
    `ASTRO_DEV_BACKGROUND=0`, since `astro dev`/`astro preview` auto-detach
@@ -35,7 +35,7 @@ GitHub Pages once the Astro build produces `dist/`.
    aren't defined in `src/i18n/en.json` (a typo'd key otherwise throws at
    render time — `useTranslations()`'s `t()` throws on a key missing from
    both the active language and the English fallback).
-5. **`npm run build`** — the actual Astro static build.
+5. **`pnpm build`** — the actual Astro static build.
 6. **HTML5 validation** (`html5validator`) — run against the *built* output
    in `dist/`, not the source `.astro` files, so it's checking exactly what
    would ship.

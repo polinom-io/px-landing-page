@@ -17,7 +17,7 @@ export default defineConfig({
     // in the foreground until the port is ready. `astro dev` has the same
     // auto-background behavior but does respect ASTRO_DEV_BACKGROUND=0, so
     // tests run against the dev server instead of a production build.
-    command: "ASTRO_DEV_BACKGROUND=0 npm run dev -- --port 4321",
+    command: "ASTRO_DEV_BACKGROUND=0 pnpm dev --port 4321",
     url: "http://localhost:4321",
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
