@@ -1,5 +1,5 @@
 ---
-import { CurveDivider } from "@polinom-io/px-ds-react";
+import { Button, CurveDivider } from "@polinom-io/px-ds-react";
 
 interface Props {
   t: (key: string) => string;
@@ -19,8 +19,8 @@ const { t } = Astro.props;
     </div>
 
     <div class="cta-row">
-      <a class="btn btn-primary" href="#contact">{t("hero.ctaPrimary")}</a>
-      <a class="btn btn-ghost" href="#approach">{t("hero.ctaGhost")}</a>
+      <Button href="#contact" variant="primary" size="lg">{t("hero.ctaPrimary")}</Button>
+      <Button href="#approach" variant="secondary" size="lg">{t("hero.ctaGhost")}</Button>
     </div>
   </div>
 </section>

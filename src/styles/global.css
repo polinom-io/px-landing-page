@@ -302,38 +302,6 @@ button:focus-visible {
   flex-wrap: wrap;
 }
 
-.btn {
-  font: var(--text-label-md);
-  padding: var(--space-3) var(--space-6);
-  border-radius: var(--radius-md);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background-color var(--motion-duration-fast) var(--motion-easing-enter);
-}
-
-.btn-primary {
-  background: var(--color-action-primary-bg);
-  color: var(--color-action-primary-fg);
-}
-
-.btn-primary:hover {
-  box-shadow: var(--shadow-2);
-}
-
-.btn-ghost {
-  background: var(--color-action-secondary-bg);
-  border-color: var(--color-border-strong);
-  color: var(--color-action-secondary-fg);
-}
-
-.btn-ghost:hover {
-  background: var(--color-action-secondary-bg-hover);
-}
-
 /* ---------- Sections ---------- */
 section {
   padding: var(--space-16) 0;

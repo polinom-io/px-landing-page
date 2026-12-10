@@ -49,3 +49,27 @@ test.describe("Service cards with links", () => {
     });
   }
 });
+
+test.describe("Calls to action use the px-ds Button", () => {
+  const CASES = [
+    { path: "/", selector: ".hero .cta-row a", variants: ["primary", "secondary"] },
+    { path: "/es/", selector: ".hero .cta-row a", variants: ["primary", "secondary"] },
+    { path: "/", selector: "#contact a.px-btn", variants: ["primary"] },
+    { path: "/404.html", selector: ".not-found a.px-btn", variants: ["primary"] },
+  ];
+  for (const { path, selector, variants } of CASES) {
+    test(`${selector} on ${path} renders px-ds Button links`, async ({ page }) => {
+      await page.goto(path);
+      const classes = await page.locator(selector).evaluateAll((links) => links.map((link) => link.className));
+      expect(classes).toHaveLength(variants.length);
+      variants.forEach((variant, index) => expect(classes[index]).toContain(`px-btn--${variant}`));
+    });
+  }
+
+  test("no local .btn classes remain", async ({ page }) => {
+    for (const path of ["/", "/es/", "/404.html"]) {
+      await page.goto(path);
+      await expect(page.locator(".btn, .btn-primary, .btn-ghost")).toHaveCount(0);
+    }
+  });
+});
