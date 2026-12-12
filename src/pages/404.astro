@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { useTranslations } from "../i18n/ui";
+import { Button } from "@polinom-io/px-ds-react";
 
 // Static hosts serve this one file for every unmatched path, whatever the
 // locale, so it can't know the visitor's language: use the default (English).
@@ -15,7 +16,7 @@ const t = useTranslations(lang);
   <main id="top" class="wrap not-found">
     <h1>{t("notFound.title")}</h1>
     <p>{t("notFound.body")}</p>
-    <a class="btn btn-primary" href="/">{t("notFound.cta")}</a>
+    <Button href="/" variant="primary" size="lg">{t("notFound.cta")}</Button>
   </main>
   <Footer lang={lang} t={t} />
 </Layout>

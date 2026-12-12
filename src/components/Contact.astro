@@ -1,4 +1,6 @@
 ---
+import { Button } from "@polinom-io/px-ds-react";
+
 interface Props {
   t: (key: string) => string;
 }
@@ -14,7 +16,7 @@ const { t } = Astro.props;
         <a href="mailto:hello@polinom.io">hello@polinom.io</a>
         <span>{t("contact.note")}</span>
       </div>
-      <a class="btn btn-primary" href="mailto:hello@polinom.io">{t("hero.ctaPrimary")}</a>
+      <Button href="mailto:hello@polinom.io" variant="primary" size="lg">{t("hero.ctaPrimary")}</Button>
     </div>
   </div>
 </section>
