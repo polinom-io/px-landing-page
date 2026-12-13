@@ -145,6 +145,26 @@ active anywhere since this repo has no GitHub remote yet. See
 [`.github/CI_PROPOSAL.md`](.github/CI_PROPOSAL.md) for the rationale and the
 one manual step (enabling GitHub Pages) needed once it's pushed.
 
+## Versioning
+
+Releases follow [Conventional Commits](https://www.conventionalcommits.org/)
+through [release-please](https://github.com/googleapis/release-please), and the
+site is deployed only when a release is created.
+
+1. Every merge to `main` updates an open release PR with the next version and
+   the `CHANGELOG.md` entry. Nothing is deployed yet.
+2. Merging the release PR tags `vX.Y.Z`, creates the GitHub release and
+   deploys the site to GitHub Pages (`.github/workflows/release.yml`).
+3. `feat` bumps the minor version; `fix`, `perf`, `revert` and `build`
+   (dependency upgrades such as px-ds) bump the patch version; a breaking
+   change bumps the major version.
+4. `docs`, `chore`, `ci`, `test`, `refactor` and `style` don't produce a
+   release on their own; they ship with the next one.
+5. To redeploy `main` without a release, run the workflow by hand:
+   Actions → "Release and deploy" → Run workflow.
+6. Never edit `CHANGELOG.md`, bump `package.json` or push tags by hand. To
+   force a version, put `Release-As: x.y.z` in a commit body.
+
 ## Content
 
 Marketing copy (stats, process steps, contact email) is placeholder text
