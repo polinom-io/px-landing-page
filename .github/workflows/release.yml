@@ -1,8 +1,7 @@
 # Releases with release-please and deploys the site to GitHub Pages only when a
-# release is created (px-context engineering.md 8.1 and 8.6). Merging a normal PR
-# into main only updates the release PR; merging the release PR tags vX.Y.Z and
-# deploys. Run this workflow by hand (workflow_dispatch) to redeploy main without
-# a release.
+# release is created. Merging a normal PR into main only updates the release PR;
+# merging the release PR tags vX.Y.Z and deploys. Run this workflow by hand
+# (workflow_dispatch) to redeploy main without a release.
 name: Release and deploy
 
 on:
