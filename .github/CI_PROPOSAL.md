@@ -43,9 +43,11 @@ GitHub Pages once the Astro build produces `dist/`.
 All of this was run locally against the current repo before writing this
 proposal — it passes clean.
 
-### `workflows/deploy.yml` — runs on push to `main`
+### `workflows/release.yml` — runs on push to `main`
 
-Runs the same six steps, then — only if they pass — uploads `dist/` as a
+Runs release-please first. Only when that run creates a release (or when the
+workflow is run by hand) does it run the same six steps, then — only if they
+pass — upload `dist/` as a
 Pages artifact and deploys it via the official
 `actions/upload-pages-artifact` + `actions/deploy-pages` actions.
 
@@ -56,7 +58,7 @@ This repo has no GitHub remote yet. Once it's pushed to GitHub:
 1. Go to **Settings → Pages** on the GitHub repo.
 2. Under "Build and deployment", set **Source** to **GitHub Actions**.
 
-Until that's set, `deploy.yml` will run and pass validation but the deploy
+Until that's set, `release.yml` will run and pass validation but the deploy
 step will fail — GitHub Pages has to be explicitly pointed at "GitHub
 Actions" as its source before `actions/deploy-pages` has anywhere to publish
 to. This is a repo-settings change, not something a workflow file can flip

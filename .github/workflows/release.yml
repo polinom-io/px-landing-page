@@ -1,4 +1,9 @@
-name: Deploy to GitHub Pages
+# Releases with release-please and deploys the site to GitHub Pages only when a
+# release is created (px-context engineering.md 8.1 and 8.6). Merging a normal PR
+# into main only updates the release PR; merging the release PR tags vX.Y.Z and
+# deploys. Run this workflow by hand (workflow_dispatch) to redeploy main without
+# a release.
+name: Release and deploy
 
 on:
   push:
@@ -8,13 +13,26 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
+  release-please:
+    if: github.event_name == 'push'
+    permissions:
+      contents: read
+    uses: polinom-io/px-workflows-public/.github/workflows/release-please.yml@5df1db95774f1899967f0b83e7e049f43c534269 # v0.16.0
+    with:
+      app-client-id: ${{ vars.PX_RELEASE_PLEASE_APP_CLIENT_ID }}
+    secrets:
+      app-private-key: ${{ secrets.PX_RELEASE_PLEASE_APP_PRIVATE_KEY }}
+
   validate:
     name: Validate types, locale files, build, and HTML
+    needs: release-please
+    # Runs on a created release, or on a manual redeploy (release-please is skipped then).
+    if: >-
+      !cancelled() && (
+        github.event_name == 'workflow_dispatch' ||
+        (needs.release-please.result == 'success' && needs.release-please.outputs.release_created == 'true')
+      )
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -82,8 +100,13 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: validate
+    if: ${{ !cancelled() && needs.validate.result == 'success' }}
     # Only publishes the artifact built by validate: no build, no tools, no Docker.
     runs-on: ubuntu-slim
+    # Serialize deploys only; a workflow-level group could drop a queued release-please run.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write
