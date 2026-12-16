@@ -113,6 +113,10 @@ what TypeScript already checks structurally:
 Run them with `pnpm check-locales` / `pnpm check-i18n-keys`, or
 `python3 scripts/<name>.py` directly.
 
+In CI and before a deploy they run, with the type check, browser tests and
+build, in the "Validate types, locale files, build, and HTML" job, on the
+pinned `ubuntu-26.04` runner image.
+
 ### Browser tests (`tests/`)
 
 [Playwright](https://playwright.dev) tests in `tests/` cover real rendered
