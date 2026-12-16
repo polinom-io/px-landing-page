@@ -17,7 +17,7 @@ jobs:
     if: github.event_name == 'push'
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/release-please.yml@5df1db95774f1899967f0b83e7e049f43c534269 # v0.16.0
+    uses: polinom-io/px-workflows-public/.github/workflows/release-please.yml@ca58b7cd6adc7546a4172079829ab75447f75f75 # v0.18.1
     with:
       app-client-id: ${{ vars.PX_RELEASE_PLEASE_APP_CLIENT_ID }}
     secrets:

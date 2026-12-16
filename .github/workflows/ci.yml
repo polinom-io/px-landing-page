@@ -12,15 +12,15 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
 
 jobs:
   ci:
     permissions:
       contents: read
       packages: read # @polinom-io/px-ds-react from GitHub Packages; required by ci-node
-    uses: polinom-io/px-workflows-public/.github/workflows/ci-node.yml@10e75fb3cb640fe4450bc03f89dec6a297648de0 # v0.7.0
+    uses: polinom-io/px-workflows-public/.github/workflows/ci-node.yml@ca58b7cd6adc7546a4172079829ab75447f75f75 # v0.18.1
     with:
       typecheck-script: check
       lint-script: ""
