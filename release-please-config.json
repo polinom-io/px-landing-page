@@ -7,7 +7,6 @@
     { "type": "perf", "section": "Performance" },
     { "type": "revert", "section": "Reverts" },
     { "type": "build", "section": "Build and Dependencies" },
-    { "type": "deps", "section": "Build and Dependencies" },
     { "type": "docs", "section": "Documentation", "hidden": true },
     { "type": "chore", "section": "Miscellaneous", "hidden": true },
     { "type": "ci", "section": "CI", "hidden": true },
