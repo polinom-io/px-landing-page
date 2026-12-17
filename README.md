@@ -155,7 +155,7 @@ tests run against the dev server rather than a production build).
 GitHub Actions runs every check; most jobs call the organization's shared
 reusable workflows, pinned to a release by commit SHA.
 
-1. `ci.yml`: on pull requests, pushes to `main` and weekly. Runs the shared
+1. `ci.yml`: on pull requests and pushes to `main`. Runs the shared
    Node CI (type check and build) and the "Validate types, locale files,
    build, and HTML" job, which also runs the browser tests, the
    [validation scripts](#validation) and the HTML validator.
