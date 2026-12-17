@@ -5,8 +5,6 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
-  schedule:
-    - cron: "0 6 * * 1" # weekly pnpm audit
 
 permissions:
   contents: read
@@ -20,7 +18,7 @@ jobs:
     permissions:
       contents: read
       packages: read # @polinom-io/px-ds-react from GitHub Packages; required by ci-node
-    uses: polinom-io/px-workflows-public/.github/workflows/ci-node.yml@a4b5045c96c9cf4b33bd6ba3d85f2f3b36a813b1 # v0.19.0
+    uses: polinom-io/px-workflows-public/.github/workflows/ci-node.yml@224887f8cc795b0e0090efae1cb8c81c42b34e35 # v0.20.0
     with:
       typecheck-script: check
       lint-script: ""
