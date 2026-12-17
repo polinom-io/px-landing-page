@@ -46,13 +46,17 @@ the organization's token policy. CI and deploy write the workflow's
 in the package's "Manage Actions access" settings.
 
 Reading packages needs the `read:packages` scope on your GitHub CLI token.
-Grant it only for the command that installs, and remove it right after:
+Grant it only for the command that installs, and remove it right after, even
+if the install fails (the `;`); the second removal retries a failed one. Then
+check with `gh auth status` that the scope is gone:
 
 ```bash
 # once: append the line //npm.pkg.github.com/:_authToken=${NPM_TOKEN} to ~/.npmrc
+# same for pnpm add / update:
 gh auth refresh -h github.com -s read:packages \
-  && NPM_TOKEN="$(gh auth token)" pnpm install \
-  && gh auth refresh -h github.com -r read:packages   # same for pnpm add / update
+  && NPM_TOKEN="$(gh auth token)" pnpm install; \
+  gh auth refresh -h github.com -r read:packages \
+  || gh auth refresh -h github.com -r read:packages
 pnpm dev          # http://localhost:4321, live reload
 pnpm build        # outputs static site to dist/
 pnpm preview      # serve the dist/ build locally
