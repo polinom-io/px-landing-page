@@ -1,0 +1,19 @@
+---
+// The px-ds horizontal logo, copied unchanged from the pinned package and
+// served first-party. Never inline, recolour or optimise these SVGs: they are
+// Polinom.io trademarks and carry a C2PA manifest (px-ds logos/NOTICE.txt).
+// "-light" is for light backgrounds; CSS shows the file that matches the mode.
+import logoOnDark from "@polinom-io/px-ds-react/logos/px/px-logo-horizontal.svg?url&no-inline";
+import logoOnLight from "@polinom-io/px-ds-react/logos/px/px-logo-horizontal-light.svg?url&no-inline";
+
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a href={href} class="wordmark">
+  <img class="wordmark__logo wordmark__logo--on-light" src={logoOnLight} alt="Polinom.io" width="533" height="144" />
+  <img class="wordmark__logo wordmark__logo--on-dark" src={logoOnDark} alt="Polinom.io" width="533" height="144" />
+</a>
