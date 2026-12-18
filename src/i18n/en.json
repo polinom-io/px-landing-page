@@ -100,17 +100,27 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "updated": "Last updated: November 2026",
-    "intro": "This page explains what information Polinom.io collects when you visit this site, and why.",
+    "updated": "Version 2 · Last updated: [[TODO: merge date]]",
+    "intro": "This page explains what information Polinom.io processes when you visit this site or write to us, and why. All of it comes directly from you: from your visit or from the messages you send.",
+    "h2Controller": "Who is responsible",
+    "pController": "The data controller is Polinom.io SpA, RUT 78.503.519-4, Juan de Dios Vial Correa 4220, Peñalolén, Región Metropolitana, Chile. Legal representative: Mario Andrés Espinoza Soto. For anything about your data, write to privacy@polinom.io.",
     "h2Hosting": "Hosting and delivery",
     "pHosting": "This site is hosted on GitHub Pages and delivered through Cloudflare's network. When you load a page, GitHub logs your IP address for security purposes, and Cloudflare processes your IP address and traffic routing data to deliver the page and to detect and block malicious activity. We don't add analytics or tracking scripts on top of this, and we don't receive or keep these request logs ourselves. Each provider describes its processing here:",
     "linkGithub": "GitHub Pages: data collection",
     "linkCloudflare": "Cloudflare privacy policy",
+    "h2Cookies": "Cookies and local storage",
+    "pCookies": "This site sets no cookies of its own. If Cloudflare flags a request as suspicious and shows a security challenge, passing it sets the cf_clearance cookie for 30 minutes, which is strictly necessary so you aren't challenged again during that time; it isn't used for analytics or advertising. Your light or dark mode choice is saved in your browser's local storage and never leaves your device.",
     "h2Email": "Email",
-    "pEmail": "If you write to hello@polinom.io directly, we keep that correspondence to respond to you and, where relevant, to follow up about a potential engagement. We don't add your email to any marketing list without asking first.",
-    "h2Rights": "Your choices",
-    "pRights": "You can write to hello@polinom.io at any time to ask what information we hold about you or to request that it be deleted.",
+    "pEmail": "If you write to hello@polinom.io or privacy@polinom.io, we keep that correspondence to respond to you and, where relevant, to follow up about a potential engagement. Our email runs on Google Workspace. We don't add your email to any marketing list without asking first.",
+    "h2Basis": "Legal basis and retention",
+    "pBasis": "[[TODO: legal basis and retention for each activity above, px-landing-page#20]]",
+    "h2Transfers": "International transfers",
+    "pTransfers": "GitHub, Cloudflare and Google process this data on servers outside Chile, including in the United States. [[TODO: adequacy of each destination and the safeguards used]]",
+    "h2Security": "Security",
+    "pSecurity": "The site is served only over HTTPS (TLS 1.2 or higher), and the domain uses DNSSEC. It is a static site: it has no forms, user accounts or database, so it holds no personal data of its own.",
+    "h2Rights": "Your rights",
+    "pRights": "You have the right to access your data, have it rectified, have it erased, object to its processing, ask for its portability, and ask for its temporary blocking. To use any of these rights, write to privacy@polinom.io. We answer within 30 calendar days, which may be extended once by another 30. Rectification, erasure and objection are free, and access is free at least once per quarter. If we deny your request or don't answer in time, you can complain to the Agencia de Protección de Datos Personales within 30 business days.",
     "h2Contact": "Questions",
-    "pContact": "For anything about this policy, write to hello@polinom.io."
+    "pContact": "For anything else about this policy, write to privacy@polinom.io."
   }
 }
