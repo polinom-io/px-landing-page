@@ -108,18 +108,39 @@ header.site {
 }
 
 .wordmark {
-  font: var(--text-title-md);
-  font-family: var(--font-mono);
-  text-decoration: none;
-  color: var(--color-text-default);
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  flex-shrink: 0;
 }
 
-.wordmark sup {
-  font: var(--text-label-sm);
-  font-family: var(--font-mono);
-  color: var(--color-text-muted);
+/* The logo's viewBox includes its own clear space, so it renders larger than
+   the visible mark. One file per background; the mode picks which shows. */
+.wordmark__logo {
+  display: block;
+  height: var(--size-control-lg);
+  width: auto;
+}
+
+.wordmark__logo--on-dark {
+  display: none;
+}
+
+:root[data-mode="dark"] .wordmark__logo--on-light {
+  display: none;
+}
+
+:root[data-mode="dark"] .wordmark__logo--on-dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="light"]) .wordmark__logo--on-light {
+    display: none;
+  }
+
+  :root:not([data-mode="light"]) .wordmark__logo--on-dark {
+    display: block;
+  }
 }
 
 nav.links {
