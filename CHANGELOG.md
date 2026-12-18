@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.0](https://github.com/polinom-io/px-landing-page/compare/v1.1.0...v1.2.0) (2026-12-18)
+
+
+### Features
+
+* **ui:** use the px-ds logos for the wordmark, favicon and social image ([#78](https://github.com/polinom-io/px-landing-page/issues/78)) ([5890ed9](https://github.com/polinom-io/px-landing-page/commit/5890ed9d55e00f6227c2fcd59ec9e7595ee200c1))
+
+
+### Build and Dependencies
+
+* **deps:** upgrade px-ds-react to 1.7.0 ([#76](https://github.com/polinom-io/px-landing-page/issues/76)) ([971c3cf](https://github.com/polinom-io/px-landing-page/commit/971c3cf4d59afddff7bac462ec7161e05b40afdc))
+
 ## [1.1.0](https://github.com/polinom-io/px-landing-page/compare/v1.0.0...v1.1.0) (2026-12-16)
 
 
