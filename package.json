@@ -2,7 +2,7 @@
   "name": "px-landing-page",
   "private": true,
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "packageManager": "pnpm@12.23.0",
   "scripts": {
     "dev": "astro dev",
@@ -20,7 +20,7 @@
     "@astrojs/react": "7.1.9",
     "@astrojs/sitemap": "3.7.6",
     "@playwright/test": "^1.63.0",
-    "@polinom-io/px-ds-react": "1.1.1",
+    "@polinom-io/px-ds-react": "1.7.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "astro": "7.4.13",

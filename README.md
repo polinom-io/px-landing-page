@@ -45,10 +45,18 @@ the organization's token policy. CI and deploy write the workflow's
 `GITHUB_TOKEN` (with `packages: read`) to the runner's `~/.npmrc`. The repository has Read access
 in the package's "Manage Actions access" settings.
 
+Reading packages needs the `read:packages` scope on your GitHub CLI token.
+Grant it only for the command that installs, and remove it right after, even
+if the install fails (the `;`); the second removal retries a failed one. Then
+check with `gh auth status` that the scope is gone:
+
 ```bash
-# once: gh auth refresh -s read:packages
 # once: append the line //npm.pkg.github.com/:_authToken=${NPM_TOKEN} to ~/.npmrc
-NPM_TOKEN="$(gh auth token)" pnpm install   # also for pnpm add / update
+# same for pnpm add / update:
+gh auth refresh -h github.com -s read:packages \
+  && NPM_TOKEN="$(gh auth token)" pnpm install; \
+  gh auth refresh -h github.com -r read:packages \
+  || gh auth refresh -h github.com -r read:packages
 pnpm dev          # http://localhost:4321, live reload
 pnpm build        # outputs static site to dist/
 pnpm preview      # serve the dist/ build locally
@@ -113,6 +121,10 @@ what TypeScript already checks structurally:
 Run them with `pnpm check-locales` / `pnpm check-i18n-keys`, or
 `python3 scripts/<name>.py` directly.
 
+In CI and before a deploy they run, with the type check, browser tests and
+build, in the "Validate types, locale files, build, and HTML" job, on the
+pinned `ubuntu-26.04` runner image.
+
 ### Browser tests (`tests/`)
 
 [Playwright](https://playwright.dev) tests in `tests/` cover real rendered
@@ -138,12 +150,31 @@ server command stays in the foreground — the config sets
 preview` has the same behavior but no documented opt-out, which is why
 tests run against the dev server rather than a production build).
 
-## CI/CD (proposed)
+## CI/CD
 
-`.github/workflows/` contains a proposed GitHub Actions setup — not yet
-active anywhere since this repo has no GitHub remote yet. See
-[`.github/CI_PROPOSAL.md`](.github/CI_PROPOSAL.md) for the rationale and the
-one manual step (enabling GitHub Pages) needed once it's pushed.
+GitHub Actions runs every check; most jobs call the organization's shared
+reusable workflows, pinned to a release by commit SHA.
+
+1. `ci.yml`: on pull requests and pushes to `main`. Runs the shared
+   Node CI (type check and build) and the "Validate types, locale files,
+   build, and HTML" job, which also runs the browser tests, the
+   [validation scripts](#validation) and the HTML validator.
+2. `security.yml`: secret and dependency scanning on pull requests, pushes
+   to `main` and weekly.
+3. `pr-standard.yml`: checks that the pull request title is a Conventional
+   Commit and that the description follows the pull request template.
+4. `gitignore.yml`: checks that `.gitignore` keeps its secret rules last, so
+   no later rule can re-include a secret file.
+5. `release.yml`: release-please and the GitHub Pages deploy (see
+   [Versioning](#versioning)).
+6. Dependabot (`.github/dependabot.yml`) opens weekly update PRs for the
+   pinned actions and the pnpm dependencies.
+
+Pull requests to `main` must pass the required checks and get a code owner
+review before they merge. Pull requests opened by release-please skip the
+shared checks unless a person pushes to them.
+[`.github/CI_PROPOSAL.md`](.github/CI_PROPOSAL.md) keeps the original
+proposal and its rationale.
 
 ## Versioning
 

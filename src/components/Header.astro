@@ -1,5 +1,6 @@
 ---
 import { otherLang } from "../i18n/ui";
+import Wordmark from "./Wordmark.astro";
 
 interface Props {
   lang: string;
@@ -23,7 +24,7 @@ const sectionHref = (id: string): string => (onHome ? `#${id}` : `${homeHref}#${
 <a class="skip-link" href="#top">{t("a11y.skipToContent")}</a>
 <header class="site">
   <div class="wrap nav">
-    <a href={homeHref} class="wordmark">polinom<sup>.io</sup></a>
+    <Wordmark href={homeHref} />
     <nav class="links">
       <a href={sectionHref("approach")}>{t("nav.approach")}</a>
       <a href={sectionHref("services")}>{t("nav.services")}</a>

@@ -1,0 +1,40 @@
+# Changelog
+
+## [1.1.0](https://github.com/polinom-io/px-landing-page/compare/v1.0.0...v1.1.0) (2026-12-16)
+
+
+### Features
+
+* add favicons, social image, robots.txt and 404 page ([#7](https://github.com/polinom-io/px-landing-page/issues/7)) ([24e40f3](https://github.com/polinom-io/px-landing-page/commit/24e40f365b2e2e9047020b12f5d2f74edc67b168))
+* add privacy policy in English and Spanish ([#12](https://github.com/polinom-io/px-landing-page/issues/12)) ([6d5a927](https://github.com/polinom-io/px-landing-page/commit/6d5a9270e114742e56fd0dbc8b4d0374c296562f))
+* adopt the px-ds theme and mode attributes ([#24](https://github.com/polinom-io/px-landing-page/issues/24)) ([a1d47d7](https://github.com/polinom-io/px-landing-page/commit/a1d47d79da5c54078f96c76e07e8a4d49c658bb6))
+* **content:** position the site as a secure software consultancy ([#44](https://github.com/polinom-io/px-landing-page/issues/44)) ([0a95339](https://github.com/polinom-io/px-landing-page/commit/0a95339e65a50149ec2699a7ea00bc55503dbe9b))
+* move the site onto px-ds tokens and fonts ([#29](https://github.com/polinom-io/px-landing-page/issues/29)) ([746c516](https://github.com/polinom-io/px-landing-page/commit/746c51609f5fcb3f8c2ae3530e232542f6f0f755))
+* publish the blog in Spanish ([#10](https://github.com/polinom-io/px-landing-page/issues/10)) ([bcb6252](https://github.com/polinom-io/px-landing-page/commit/bcb62522611971856e948820eaa2c4edcec2f3ea))
+* **ui:** use the px-ds Button for calls to action ([#59](https://github.com/polinom-io/px-landing-page/issues/59)) ([85a4e18](https://github.com/polinom-io/px-landing-page/commit/85a4e185d44661bbc08d36d1ce87672f430440b2))
+* use px-ds Card and CurveDivider ([#32](https://github.com/polinom-io/px-landing-page/issues/32)) ([77ce28b](https://github.com/polinom-io/px-landing-page/commit/77ce28bb040a63b900e830345357518076eeca1a))
+* use px-ds Stat ([#37](https://github.com/polinom-io/px-landing-page/issues/37)) ([a425f0c](https://github.com/polinom-io/px-landing-page/commit/a425f0c88908c76303a080214a54fe07cc59496b))
+
+
+### Bug Fixes
+
+* **a11y:** make accessible names match the visible text ([#55](https://github.com/polinom-io/px-landing-page/issues/55)) ([dd934a0](https://github.com/polinom-io/px-landing-page/commit/dd934a000039e6ef85732b287ae531e23012891d))
+* add a skip link and hide the decorative hero curve ([#14](https://github.com/polinom-io/px-landing-page/issues/14)) ([896b097](https://github.com/polinom-io/px-landing-page/commit/896b097041081adc4a6e3f50557aa006f3c4c7a5))
+* apply the theme before first paint and follow the system scheme ([#13](https://github.com/polinom-io/px-landing-page/issues/13)) ([0921994](https://github.com/polinom-io/px-landing-page/commit/092199473c62a248d169009caaeff4a2ba6b9051))
+* **blog:** follow light and dark mode in code blocks ([#54](https://github.com/polinom-io/px-landing-page/issues/54)) ([1b927a7](https://github.com/polinom-io/px-landing-page/commit/1b927a798d0b3f013dc5b9da1793032a9aa7234a))
+* **deps:** update astro to 7.4.13 and patch transitive vulnerabilities ([#5](https://github.com/polinom-io/px-landing-page/issues/5)) ([c03a3f8](https://github.com/polinom-io/px-landing-page/commit/c03a3f8a2a082ae653e9a78de3e6423ee5248765))
+* migrate saved mode overrides to the px-mode key ([#25](https://github.com/polinom-io/px-landing-page/issues/25)) ([fe2279c](https://github.com/polinom-io/px-landing-page/commit/fe2279c85a8c85f4db646dbcbd699eb8c2dd0466))
+* **privacy:** describe only processing the site does today ([#34](https://github.com/polinom-io/px-landing-page/issues/34)) ([8db5e18](https://github.com/polinom-io/px-landing-page/commit/8db5e18f214b86bcea7c9bfa00e19a65031fda32))
+* **stats:** show only verifiable figures ([#35](https://github.com/polinom-io/px-landing-page/issues/35)) ([2f6d8d7](https://github.com/polinom-io/px-landing-page/commit/2f6d8d70d5a1364d1deceece8a58172ee801a03f))
+
+
+### Reverts
+
+* use user handles as code owners again ([#3](https://github.com/polinom-io/px-landing-page/issues/3)) ([1ed962e](https://github.com/polinom-io/px-landing-page/commit/1ed962e183436e7849558cd1e2ac9e83138f3b29))
+
+
+### Build and Dependencies
+
+* **deps:** upgrade px-ds-react to 1.1.1 ([#58](https://github.com/polinom-io/px-landing-page/issues/58)) ([28c6964](https://github.com/polinom-io/px-landing-page/commit/28c696409928c5c95d81d4f5817a2ad4624d9f30))
+* install px-ds from GitHub Packages and load its tokens ([#17](https://github.com/polinom-io/px-landing-page/issues/17)) ([8370a71](https://github.com/polinom-io/px-landing-page/commit/8370a716dd6e86e03463a7dab68f9c4fa0c11e20))
+* move to Node 26 LTS ([#51](https://github.com/polinom-io/px-landing-page/issues/51)) ([921676d](https://github.com/polinom-io/px-landing-page/commit/921676d65d796322bc7c47e4f73fc548ca41c5a3))
