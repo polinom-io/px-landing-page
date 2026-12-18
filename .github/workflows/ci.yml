@@ -14,17 +14,22 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
 
 jobs:
-  ci:
+  node:
     permissions:
       contents: read
       packages: read # @polinom-io/px-ds-react from GitHub Packages; required by ci-node
-    uses: polinom-io/px-workflows-public/.github/workflows/ci-node.yml@224887f8cc795b0e0090efae1cb8c81c42b34e35 # v0.20.0
+    uses: polinom-io/px-workflows-public/.github/workflows/ci-node.yml@1d35983694bb29097da9629d750ebd44e7973b07 # v0.21.0
     with:
       typecheck-script: check
       lint-script: ""
       test-script: "" # Playwright needs browsers; it runs in the validate job
       build-script: build
       github-packages: true
+
+  gitignore:
+    permissions:
+      contents: read
+    uses: polinom-io/px-workflows-public/.github/workflows/gitignore-check.yml@1d35983694bb29097da9629d750ebd44e7973b07 # v0.21.0
 
   validate:
     name: Validate types, locale files, build, and HTML
@@ -90,3 +95,16 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  # Final gate: one stable required check, `ci / gate`, that passes only when
+  # every job above passed. The job id must be `ci` so the check reads
+  # `ci / gate`. node may be skipped: ci-node skips draft pull requests.
+  ci:
+    needs: [node, gitignore, validate]
+    if: always()
+    permissions:
+      contents: read
+    uses: polinom-io/px-workflows-public/.github/workflows/gate.yml@1d35983694bb29097da9629d750ebd44e7973b07 # v0.21.0
+    with:
+      results: ${{ toJSON(needs) }}
+      allow-skipped: node
