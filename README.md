@@ -156,18 +156,19 @@ GitHub Actions runs every check; most jobs call the organization's shared
 reusable workflows, pinned to a release by commit SHA.
 
 1. `ci.yml`: on pull requests and pushes to `main`. Runs the shared
-   Node CI (type check and build) and the "Validate types, locale files,
-   build, and HTML" job, which also runs the browser tests, the
-   [validation scripts](#validation) and the HTML validator.
+   Node CI (type check and build), the `.gitignore` check (its secret rules
+   stay last, so no later rule can re-include a secret file) and the
+   "Validate types, locale files, build, and HTML" job, which also runs the
+   browser tests, the [validation scripts](#validation) and the HTML
+   validator. A final gate job reports one check, `ci / gate`, that passes
+   only when all of them passed.
 2. `security.yml`: secret and dependency scanning on pull requests, pushes
    to `main` and weekly.
 3. `pr-standard.yml`: checks that the pull request title is a Conventional
    Commit and that the description follows the pull request template.
-4. `gitignore.yml`: checks that `.gitignore` keeps its secret rules last, so
-   no later rule can re-include a secret file.
-5. `release.yml`: release-please and the GitHub Pages deploy (see
+4. `release.yml`: release-please and the GitHub Pages deploy (see
    [Versioning](#versioning)).
-6. Dependabot (`.github/dependabot.yml`) opens weekly update PRs for the
+5. Dependabot (`.github/dependabot.yml`) opens weekly update PRs for the
    pinned actions and the pnpm dependencies.
 
 Pull requests to `main` must pass the required checks and get a code owner
