@@ -1,4 +1,5 @@
 ---
+import { SkipLink } from "@polinom-io/px-ds-react";
 import { otherLang } from "../i18n/ui";
 import Wordmark from "./Wordmark.astro";
 
@@ -21,7 +22,7 @@ const onHome = Astro.url.pathname === homeHref;
 const sectionHref = (id: string): string => (onHome ? `#${id}` : `${homeHref}#${id}`);
 ---
 
-<a class="skip-link" href="#top">{t("a11y.skipToContent")}</a>
+<SkipLink href="#top">{t("a11y.skipToContent")}</SkipLink>
 <header class="site">
   <div class="wrap nav">
     <Wordmark href={homeHref} />

@@ -82,20 +82,6 @@ a {
 }
 
 /* ---------- Header ---------- */
-.skip-link {
-  position: absolute;
-  inset-inline-start: var(--space-4);
-  inset-block-start: calc(-1 * var(--space-12));
-  z-index: 50;
-  padding: var(--space-2) var(--space-4);
-  background: var(--color-surface-raised);
-  color: var(--color-text-default);
-}
-
-.skip-link:focus-visible {
-  inset-block-start: var(--space-4);
-}
-
 header.site {
   position: sticky;
   top: 0;
