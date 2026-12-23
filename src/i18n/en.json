@@ -64,10 +64,10 @@
     "h2": "How we take a product to audit-ready.",
     "p": "The same four steps underlie every engagement, scaled to your product and its regulations.",
     "steps": [
-      { "num": "Define the scope", "title": "Scope", "body": "We map the product, its data, its regulations and the audits it has to pass before we look at any code." },
-      { "num": "Measure the risk", "title": "Assess", "body": "We review requirements, architecture, code and pipelines against CSSLP practices and OWASP MASVS, and record each finding with its evidence." },
-      { "num": "Fix what matters first", "title": "Remediate", "body": "A remediation plan ordered by risk, with your team or with us doing the work in short, reviewable changes." },
-      { "num": "Prove it", "title": "Verify", "body": "We check each fix and leave the evidence and automated controls in place, so the next audit finds the evidence ready." }
+      { "title": "Scope", "body": "We map the product, its data, its regulations and the audits it has to pass before we look at any code." },
+      { "title": "Assess", "body": "We review requirements, architecture, code and pipelines against CSSLP practices and OWASP MASVS, and record each finding with its evidence." },
+      { "title": "Remediate", "body": "A remediation plan ordered by risk, with your team or with us doing the work in short, reviewable changes." },
+      { "title": "Verify", "body": "We check each fix and leave the evidence and automated controls in place, so the next audit finds the evidence ready." }
     ]
   },
   "stats": {

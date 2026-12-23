@@ -64,10 +64,10 @@
     "h2": "Cómo llevamos un producto a estar listo para auditoría.",
     "p": "Los mismos cuatro pasos sostienen cada proyecto, a la escala de tu producto y sus regulaciones.",
     "steps": [
-      { "num": "Definir el alcance", "title": "Alcance", "body": "Mapeamos el producto, sus datos, sus regulaciones y las auditorías que debe pasar antes de mirar el código." },
-      { "num": "Medir el riesgo", "title": "Evaluación", "body": "Revisamos requisitos, arquitectura, código y pipelines según las prácticas de CSSLP y OWASP MASVS, y registramos cada hallazgo con su evidencia." },
-      { "num": "Corregir primero lo importante", "title": "Remediación", "body": "Un plan de remediación ordenado por riesgo, con tu equipo o con nosotros haciendo el trabajo en cambios cortos y revisables." },
-      { "num": "Demostrarlo", "title": "Verificación", "body": "Comprobamos cada corrección y dejamos la evidencia y los controles automáticos en su lugar, para que la próxima auditoría encuentre la evidencia lista." }
+      { "title": "Alcance", "body": "Mapeamos el producto, sus datos, sus regulaciones y las auditorías que debe pasar antes de mirar el código." },
+      { "title": "Evaluación", "body": "Revisamos requisitos, arquitectura, código y pipelines según las prácticas de CSSLP y OWASP MASVS, y registramos cada hallazgo con su evidencia." },
+      { "title": "Remediación", "body": "Un plan de remediación ordenado por riesgo, con tu equipo o con nosotros haciendo el trabajo en cambios cortos y revisables." },
+      { "title": "Verificación", "body": "Comprobamos cada corrección y dejamos la evidencia y los controles automáticos en su lugar, para que la próxima auditoría encuentre la evidencia lista." }
     ]
   },
   "stats": {

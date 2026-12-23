@@ -40,20 +40,27 @@ test("the Approach lead keeps the CSSLP credential link", async ({ page }) => {
 });
 
 // Anchor links scroll a section under the sticky header; its head must stay visible.
-for (const id of ["approach", "services", "process", "contact"]) {
-  test(`navigating to #${id} leaves the section's first line below the sticky header`, async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto(`/#${id}`);
-    await page.waitForFunction(() => {
-      const w = window as unknown as { lastY?: number; still?: number };
-      const settled = w.lastY === scrollY;
-      w.still = settled ? (w.still ?? 0) + 1 : 0;
-      w.lastY = scrollY;
-      return (w.still ?? 0) > 5;
-    }, undefined, { polling: 50 });
-    const headerBottom = await page.locator("header.site").evaluate((el) => el.getBoundingClientRect().bottom);
-    const firstLine = page.locator(`#${id} .px-sectionhead__eyebrow, #${id} h2`).first();
-    const top = await firstLine.evaluate((el) => el.getBoundingClientRect().top);
-    expect(top).toBeGreaterThanOrEqual(headerBottom);
-  });
+const VIEWPORTS = [
+  { width: 1280, height: 800 },
+  { width: 390, height: 844 },
+] as const;
+
+for (const viewport of VIEWPORTS) {
+  for (const id of ["approach", "services", "process", "contact"]) {
+    test(`navigating to #${id} at ${viewport.width}px leaves the section's first line below the sticky header`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(`/#${id}`);
+      await page.waitForFunction(() => {
+        const w = window as unknown as { lastY?: number; still?: number };
+        const settled = w.lastY === scrollY;
+        w.still = settled ? (w.still ?? 0) + 1 : 0;
+        w.lastY = scrollY;
+        return (w.still ?? 0) > 5;
+      }, undefined, { polling: 50 });
+      const headerBottom = await page.locator("header.site").evaluate((el) => el.getBoundingClientRect().bottom);
+      const firstLine = page.locator(`#${id} .px-sectionhead__eyebrow, #${id} h2`).first();
+      const top = await firstLine.evaluate((el) => el.getBoundingClientRect().top);
+      expect(top).toBeGreaterThanOrEqual(headerBottom);
+    });
+  }
 }

@@ -403,66 +403,6 @@ section.alt {
   }
 }
 
-/* ---------- Process ---------- */
-.process-list {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  counter-reset: step;
-  border-top: 1px solid var(--color-border-strong);
-}
-
-@media (max-width: 860px) {
-  .process-list {
-    grid-template-columns: 1fr;
-    border-top: none;
-  }
-}
-
-.step {
-  padding: var(--space-8) var(--space-6) var(--space-8) 0;
-  border-right: 1px solid var(--color-border-subtle);
-  position: relative;
-}
-
-.step:last-child {
-  border-right: none;
-}
-
-@media (max-width: 860px) {
-  .step {
-    border-right: none;
-    border-bottom: 1px solid var(--color-border-subtle);
-    padding: var(--space-6) 0;
-  }
-
-  .step:last-child {
-    border-bottom: none;
-  }
-}
-
-.step .num {
-  counter-increment: step;
-  font: var(--text-code-md);
-  color: var(--color-text-muted);
-}
-
-.step .num::before {
-  content: "0" counter(step);
-  margin-right: var(--space-2);
-  color: var(--color-text-link);
-}
-
-.step h3 {
-  font: var(--text-title-md);
-  margin: var(--space-2) 0;
-}
-
-.step p {
-  font: var(--text-body-sm);
-  color: var(--color-text-muted);
-}
-
 /* ---------- Stats ---------- */
 .stats-lead {
   font: var(--text-body-lg);
