@@ -69,7 +69,7 @@ for (const { label: pageLabel, path } of PAGES) {
       await page.goto(path);
 
       await expect(page.locator("nav.links")).toBeHidden();
-      await expect(page.locator("#langToggle, .lang-toggle")).toBeVisible();
+      await expect(page.locator("a.px-langtoggle")).toBeVisible();
       await expect(page.locator("#themeToggle")).toBeVisible();
     });
   });

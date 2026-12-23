@@ -62,7 +62,7 @@ for (const blog of BLOGS) {
         expect(await page.locator('head link[hreflang="en"]').getAttribute("href")).toBe(`${SITE_URL}/blog/${slug}/`);
         expect(await page.locator('head link[hreflang="es"]').getAttribute("href")).toBe(`${SITE_URL}/es/blog/${slug}/`);
         const otherIndex = blog.lang === "en" ? "/es/blog/" : "/blog/";
-        await expect(page.locator(".lang-toggle")).toHaveAttribute("href", `${otherIndex}${slug}/`);
+        await expect(page.locator("a.px-langtoggle")).toHaveAttribute("href", `${otherIndex}${slug}/`);
       });
     }
 

@@ -39,7 +39,7 @@ for (const { label, lang, home, path, heading, footerLabel } of PAGES) {
     test("language toggle goes to the other language's policy", async ({ page }) => {
       await page.goto(path);
       const otherPath = lang === "en" ? "/es/privacy/" : "/privacy/";
-      await expect(page.locator(".lang-toggle")).toHaveAttribute("href", otherPath);
+      await expect(page.locator("a.px-langtoggle")).toHaveAttribute("href", otherPath);
     });
   });
 }
