@@ -16,9 +16,6 @@
   "theme": {
     "toggleLabel": "Toggle color theme"
   },
-  "lang": {
-    "switchLabel": "Switch to Spanish"
-  },
   "hero": {
     "eyebrow": "Secure Software Consultancy",
     "h1": "Mobile and web software that holds up to an audit.",

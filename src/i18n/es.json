@@ -16,9 +16,6 @@
   "theme": {
     "toggleLabel": "Cambiar tema de color"
   },
-  "lang": {
-    "switchLabel": "Switch to English"
-  },
   "hero": {
     "eyebrow": "Consultoría de Software Seguro",
     "h1": "Software móvil y web que resiste una auditoría.",
