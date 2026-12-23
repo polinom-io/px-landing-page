@@ -29,6 +29,12 @@
   box-sizing: border-box;
 }
 
+/* Anchor links land below the sticky header: logo height plus the header's
+   vertical padding, with one more step of clear space. */
+html {
+  scroll-padding-top: calc(var(--size-control-lg) + 3 * var(--space-4));
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -339,18 +345,6 @@ section.alt {
   margin-bottom: var(--space-12);
 }
 
-.section-head h1,
-.section-head h2 {
-  font: var(--text-heading-lg);
-  letter-spacing: var(--text-heading-lg-tracking);
-  margin: var(--space-2) 0 var(--space-4);
-}
-
-.section-head p {
-  font: var(--text-body-lg);
-  color: var(--color-text-muted);
-}
-
 .approach-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -358,17 +352,9 @@ section.alt {
   align-items: start;
 }
 
-.approach-grid h2 {
-  font: var(--text-heading-lg);
-  letter-spacing: var(--text-heading-lg-tracking);
-  margin: var(--space-2) 0 var(--space-5);
-}
-
-.approach-grid p + p {
-  margin-top: var(--space-4);
-}
-
 .approach-grid .lede {
+  margin-top: var(--space-4);
+  font: var(--text-body-lg);
   color: var(--color-text-muted);
 }
 
