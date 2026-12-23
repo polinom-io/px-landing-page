@@ -1,5 +1,5 @@
 ---
-import { Card } from "@polinom-io/px-ds-react";
+import { Card, SectionHead } from "@polinom-io/px-ds-react";
 import { useDictionary } from "../i18n/ui";
 
 interface Props {
@@ -14,9 +14,7 @@ const terms = useDictionary(lang).services.terms;
 <section class="alt" id="services">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">{t("services.eyebrow")}</span>
-      <h2>{t("services.h2")}</h2>
-      <p>{t("services.p")}</p>
+      <SectionHead eyebrow={t("services.eyebrow")} title={t("services.h2")} lead={t("services.p")} />
     </div>
     <div class="terms-grid">
       {terms.map((term) => (
