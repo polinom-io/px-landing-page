@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.0](https://github.com/polinom-io/px-landing-page/compare/v1.2.0...v1.3.0) (2026-12-24)
+
+
+### Features
+
+* **content:** show a two-sided formula on each Services card ([#91](https://github.com/polinom-io/px-landing-page/issues/91)) ([8eb72be](https://github.com/polinom-io/px-landing-page/commit/8eb72be2fcedef2868bbcd255828dad6693f292e))
+* **ui:** use the px-ds LanguageToggle without a flag ([#88](https://github.com/polinom-io/px-landing-page/issues/88)) ([0ba534a](https://github.com/polinom-io/px-landing-page/commit/0ba534aaf1a0b0f03e163a5e2af243047e7296c1))
+* **ui:** use the px-ds SkipLink ([#86](https://github.com/polinom-io/px-landing-page/issues/86)) ([af2cc41](https://github.com/polinom-io/px-landing-page/commit/af2cc41f7f5d15cdcef24e01535b25edcd1a73d8))
+
 ## [1.2.0](https://github.com/polinom-io/px-landing-page/compare/v1.1.0...v1.2.0) (2026-12-23)
 
 
