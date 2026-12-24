@@ -7,7 +7,7 @@ import { test, expect } from "@playwright/test";
  * declared later, its `0` horizontal padding silently won the cascade,
  * leaving the header flush against the viewport edge on every screen
  * narrower than ~1184px — which is every phone and most laptop windows.
- * It went unnoticed because `.wrap`'s max-width: 1120px auto-centering
+ * It went unnoticed because `.wrap`'s max-width (now the px-ds --container-max, 1200px) auto-centering
  * happens to create a lookalike gutter on wide viewports.
  */
 
@@ -17,7 +17,7 @@ const PAGES = [
 ];
 
 // A phone-sized viewport (no wider than the `nav.links` breakpoint at 720px)
-// and a viewport just under the site's 1120px content max-width, to confirm
+// and a viewport just under the site's 1200px content max-width, to confirm
 // the fix holds generally rather than at one specific pixel width.
 const NARROW_VIEWPORTS = [
   { label: "mobile", width: 375, height: 812 },

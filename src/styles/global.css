@@ -12,7 +12,6 @@
 
 /* layout-tokens:start: local until px-ds ships layout tokens (polinom-io/px-ds#28) */
 :root {
-  --layout-content-max: 1120px;
   --layout-measure-text: 42rem;
   --layout-measure-lede: 56ch;
   --layout-measure-dek: 52ch;
@@ -50,9 +49,9 @@ body {
 }
 
 .wrap {
-  max-width: var(--layout-content-max);
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 var(--space-8);
+  padding: 0 var(--space-6);
 }
 
 h1,
@@ -236,9 +235,9 @@ button:focus-visible {
 .hero-inner {
   position: relative;
   z-index: 1;
-  max-width: var(--layout-content-max);
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 var(--space-8);
+  padding: 0 var(--space-6);
 }
 
 .hero h1 {
