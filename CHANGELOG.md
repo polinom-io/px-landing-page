@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.0](https://github.com/polinom-io/px-landing-page/compare/v1.3.0...v1.4.0) (2026-12-24)
+
+
+### Features
+
+* **blog:** render inline code with the px-ds CodeBlock ([#92](https://github.com/polinom-io/px-landing-page/issues/92)) ([076a886](https://github.com/polinom-io/px-landing-page/commit/076a8867e2175c2669829ce1b984eee44efffb7f))
+* **ui:** use the px-ds container measure for content width ([#94](https://github.com/polinom-io/px-landing-page/issues/94)) ([e898f7b](https://github.com/polinom-io/px-landing-page/commit/e898f7bfd33a3962069e2c685f0d0f812f5e156f))
+
 ## [1.3.0](https://github.com/polinom-io/px-landing-page/compare/v1.2.0...v1.3.0) (2026-12-24)
 
 
