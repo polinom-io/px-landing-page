@@ -1,5 +1,5 @@
 ---
-import { Card, SectionHead } from "@polinom-io/px-ds-react";
+import { Card, Formula, SectionHead } from "@polinom-io/px-ds-react";
 import { useDictionary } from "../i18n/ui";
 
 interface Props {
@@ -19,14 +19,19 @@ const terms = useDictionary(lang).services.terms;
     <div class="terms-grid">
       {terms.map((term) => (
         <Card exponent={term.degree} title={term.title}>
-          {term.body}
-          {term.links.map((link, index) => (
-            <>
-              {" "}
-              <a href={link.href} rel="noopener">{link.label}</a>
-              {index < term.links.length - 1 ? "," : "."}
-            </>
-          ))}
+          {/* The exponent is the card's order, not the degree of its formula (#43). */}
+          <Formula block expression={term.formula.expression} label={term.formula.label} />
+          <p>
+            {term.body}
+            {term.links.map((link, index) => (
+              <>
+                {" "}
+                <a href={link.href} rel="noopener">{link.label}</a>
+                {index < term.links.length - 1 ? "," : "."}
+              </>
+            ))}
+          </p>
+          <p class="term-basis">{term.basis}</p>
         </Card>
       ))}
     </div>

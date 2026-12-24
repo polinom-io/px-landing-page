@@ -363,6 +363,16 @@ section.alt {
   }
 }
 
+.terms-grid .px-formula--block {
+  margin-bottom: var(--space-3);
+}
+
+.term-basis {
+  margin-top: var(--space-3);
+  font: var(--text-caption-sm);
+  color: var(--color-text-muted);
+}
+
 /* ---------- Stats ---------- */
 .stats-lead {
   font: var(--text-body-lg);
