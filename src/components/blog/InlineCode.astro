@@ -1,0 +1,9 @@
+---
+import { CodeBlock } from "@polinom-io/px-ds-react";
+import { decodeHtmlText } from "../../lib/html-text";
+
+// MDX passes inline code as an already-escaped slot; CodeBlock escapes again, so decode it first.
+const code = decodeHtmlText(await Astro.slots.render("default"));
+---
+
+<CodeBlock inline code={code} />
