@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Header from "../Header.astro";
 import Footer from "../Footer.astro";
+import InlineCode from "./InlineCode.astro";
 import { useTranslations } from "../../i18n/ui";
 import { blogIndexPath, findTranslation, formatPostDate, postPath, type BlogPost } from "../../lib/blog-posts";
 
@@ -31,7 +32,7 @@ const { Content } = await render(post);
       <time class="post-meta" datetime={post.data.pubDate.toISOString()}>
         {formatPostDate(post.data.pubDate, lang)}
       </time>
-      <Content />
+      <Content components={{ code: InlineCode }} />
     </article>
   </main>
   <Footer lang={lang} t={t} />

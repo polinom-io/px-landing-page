@@ -1,5 +1,42 @@
 # Changelog
 
+## [1.4.0](https://github.com/polinom-io/px-landing-page/compare/v1.3.0...v1.4.0) (2026-12-24)
+
+
+### Features
+
+* **blog:** render inline code with the px-ds CodeBlock ([#92](https://github.com/polinom-io/px-landing-page/issues/92)) ([076a886](https://github.com/polinom-io/px-landing-page/commit/076a8867e2175c2669829ce1b984eee44efffb7f))
+* **ui:** use the px-ds container measure for content width ([#94](https://github.com/polinom-io/px-landing-page/issues/94)) ([e898f7b](https://github.com/polinom-io/px-landing-page/commit/e898f7bfd33a3962069e2c685f0d0f812f5e156f))
+
+## [1.3.0](https://github.com/polinom-io/px-landing-page/compare/v1.2.0...v1.3.0) (2026-12-24)
+
+
+### Features
+
+* **content:** show a two-sided formula on each Services card ([#91](https://github.com/polinom-io/px-landing-page/issues/91)) ([8eb72be](https://github.com/polinom-io/px-landing-page/commit/8eb72be2fcedef2868bbcd255828dad6693f292e))
+* **ui:** use the px-ds LanguageToggle without a flag ([#88](https://github.com/polinom-io/px-landing-page/issues/88)) ([0ba534a](https://github.com/polinom-io/px-landing-page/commit/0ba534aaf1a0b0f03e163a5e2af243047e7296c1))
+* **ui:** use the px-ds SkipLink ([#86](https://github.com/polinom-io/px-landing-page/issues/86)) ([af2cc41](https://github.com/polinom-io/px-landing-page/commit/af2cc41f7f5d15cdcef24e01535b25edcd1a73d8))
+
+## [1.2.0](https://github.com/polinom-io/px-landing-page/compare/v1.1.0...v1.2.0) (2026-12-23)
+
+
+### Features
+
+* **ui:** use px-ds SectionHead and keep anchors below the header ([#81](https://github.com/polinom-io/px-landing-page/issues/81)) ([7ad0bba](https://github.com/polinom-io/px-landing-page/commit/7ad0bba84a84b9f264925f3cffbbc075fe0da411))
+* **ui:** use px-ds Steps in the Process section ([#83](https://github.com/polinom-io/px-landing-page/issues/83)) ([7550f59](https://github.com/polinom-io/px-landing-page/commit/7550f596d518c41f87950e0882d86fff9a9e3c0e))
+* **ui:** use the px-ds logos for the wordmark, favicon and social image ([#78](https://github.com/polinom-io/px-landing-page/issues/78)) ([5890ed9](https://github.com/polinom-io/px-landing-page/commit/5890ed9d55e00f6227c2fcd59ec9e7595ee200c1))
+
+
+### Bug Fixes
+
+* **content:** name Betterleaks as the secret scanner ([#85](https://github.com/polinom-io/px-landing-page/issues/85)) ([f1fd736](https://github.com/polinom-io/px-landing-page/commit/f1fd736a8ad12d01cce4f23fbfec6b64dbb276ed))
+* **deps:** override domutils to 4.1 to clear two high advisories ([#82](https://github.com/polinom-io/px-landing-page/issues/82)) ([8ede1cd](https://github.com/polinom-io/px-landing-page/commit/8ede1cdf8f254c7571d8ab41be8b9cce0525ee32))
+
+
+### Build and Dependencies
+
+* **deps:** upgrade px-ds-react to 1.7.0 ([#76](https://github.com/polinom-io/px-landing-page/issues/76)) ([971c3cf](https://github.com/polinom-io/px-landing-page/commit/971c3cf4d59afddff7bac462ec7161e05b40afdc))
+
 ## [1.1.0](https://github.com/polinom-io/px-landing-page/compare/v1.0.0...v1.1.0) (2026-12-16)
 
 

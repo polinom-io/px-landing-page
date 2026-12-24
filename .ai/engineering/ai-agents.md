@@ -1,8 +1,7 @@
 ---
 px-visibility: public
+px-managed: true
 ---
-<!-- Polinom.io shared AI context v3.1.0. Managed centrally; don't edit it here. -->
-
 # AI agents
 
 ## 1. Scope
@@ -61,6 +60,8 @@ px-visibility: public
 
 6.7 Temporary privileges: when a step needs a privilege the session lacks (a token scope, a cloud role, `sudo`, an admin setting), never request it alone and never leave it granted. Give the human one command that requests the narrowest privilege, runs the step only if the request succeeded, and revokes it even when the step fails: `<request> && <step>; <revoke> || <revoke>`. The `;` before the revocation is deliberate: with `&&` a failed step would skip it; the `||` retries a revocation that timed out. Prefer a grant that expires on its own over a standing one. Afterwards check that the privilege is gone and say so; if it is not, give the revocation alone. For `sudo` the revocation is `sudo -k`.
 
+6.8 Standing privileges: before a step that needs a privilege (6.7), check whether it is already granted (`gh auth status` for token scopes). If it is and this session did not request it, another session left it: don't use it, tell the human it is standing and give the revocation alone, then run 6.7 as usual. A shared credential (one keyring for every session on the laptop) gives no warning that a scope is still granted.
+
 ## 7. Building product agents
 
 7.1 Use the simplest pattern that works: one prompt, then a fixed workflow, then an agent. Add agency only when the steps cannot be decided in advance.
@@ -111,3 +112,4 @@ px-visibility: public
 
 10.9 A model provider reached through a public endpoint (for example Ollama behind ngrok) is used only with the traffic policy of `data-and-security.md` 3.7. Its provider name may appear in `Agent:`; its URL, token and account never appear in a PR, commit or comment.
 
+10.10 Context line: a PR body also ends with `Context: <version>`, the context release the session loaded at start: `px-ai-context` in the frontmatter of the repo's `.ai/global.md` (in the context source repo, `version.txt`). It lets a review tell whether a session that missed a rule had it. The same hook script runs at SessionStart: it records the version the session loads (`~/.claude/px-session-context/<session id>`; startup and /clear record it again, resume and compaction keep it) and tells the agent which line to write. When a PR is created or edited it requires the line where the repo states a version, and blocks when the line differs from the recorded version or when the repo moved to a newer version after the session started: the session runs on older rules, so start a new one or /clear before retrying. Commits and comments may carry it; only PR bodies are checked.

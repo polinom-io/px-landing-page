@@ -1,0 +1,2 @@
+overrides:
+  css-select@6>domutils: ^4.1.0

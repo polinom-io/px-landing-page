@@ -12,7 +12,6 @@
 
 /* layout-tokens:start: local until px-ds ships layout tokens (polinom-io/px-ds#28) */
 :root {
-  --layout-content-max: 1120px;
   --layout-measure-text: 42rem;
   --layout-measure-lede: 56ch;
   --layout-measure-dek: 52ch;
@@ -27,6 +26,12 @@
 
 * {
   box-sizing: border-box;
+}
+
+/* Anchor links land below the sticky header: logo height plus the header's
+   vertical padding, with one more step of clear space. */
+html {
+  scroll-padding-top: calc(var(--size-control-lg) + 3 * var(--space-4));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -44,9 +49,9 @@ body {
 }
 
 .wrap {
-  max-width: var(--layout-content-max);
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 var(--space-8);
+  padding: 0 var(--space-6);
 }
 
 h1,
@@ -76,20 +81,6 @@ a {
 }
 
 /* ---------- Header ---------- */
-.skip-link {
-  position: absolute;
-  inset-inline-start: var(--space-4);
-  inset-block-start: calc(-1 * var(--space-12));
-  z-index: 50;
-  padding: var(--space-2) var(--space-4);
-  background: var(--color-surface-raised);
-  color: var(--color-text-default);
-}
-
-.skip-link:focus-visible {
-  inset-block-start: var(--space-4);
-}
-
 header.site {
   position: sticky;
   top: 0;
@@ -168,32 +159,6 @@ nav.links a:focus-visible {
   margin-left: var(--space-6);
 }
 
-.lang-toggle {
-  border: 1px solid var(--color-border-strong);
-  background: var(--color-surface-default);
-  color: var(--color-text-default);
-  font: var(--text-label-sm);
-  font-family: var(--font-mono);
-  height: var(--layout-control-size);
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-full);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  justify-content: center;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.lang-toggle:hover {
-  border-color: var(--color-text-link);
-  color: var(--color-text-link);
-}
-
-.lang-flag {
-  font: var(--text-body-sm);
-}
-
 .theme-toggle {
   border: 1px solid var(--color-border-strong);
   background: var(--color-surface-default);
@@ -270,9 +235,9 @@ button:focus-visible {
 .hero-inner {
   position: relative;
   z-index: 1;
-  max-width: var(--layout-content-max);
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 var(--space-8);
+  padding: 0 var(--space-6);
 }
 
 .hero h1 {
@@ -339,18 +304,6 @@ section.alt {
   margin-bottom: var(--space-12);
 }
 
-.section-head h1,
-.section-head h2 {
-  font: var(--text-heading-lg);
-  letter-spacing: var(--text-heading-lg-tracking);
-  margin: var(--space-2) 0 var(--space-4);
-}
-
-.section-head p {
-  font: var(--text-body-lg);
-  color: var(--color-text-muted);
-}
-
 .approach-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -358,17 +311,9 @@ section.alt {
   align-items: start;
 }
 
-.approach-grid h2 {
-  font: var(--text-heading-lg);
-  letter-spacing: var(--text-heading-lg-tracking);
-  margin: var(--space-2) 0 var(--space-5);
-}
-
-.approach-grid p + p {
-  margin-top: var(--space-4);
-}
-
 .approach-grid .lede {
+  margin-top: var(--space-4);
+  font: var(--text-body-lg);
   color: var(--color-text-muted);
 }
 
@@ -417,63 +362,13 @@ section.alt {
   }
 }
 
-/* ---------- Process ---------- */
-.process-list {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  counter-reset: step;
-  border-top: 1px solid var(--color-border-strong);
+.terms-grid .px-formula--block {
+  margin-bottom: var(--space-3);
 }
 
-@media (max-width: 860px) {
-  .process-list {
-    grid-template-columns: 1fr;
-    border-top: none;
-  }
-}
-
-.step {
-  padding: var(--space-8) var(--space-6) var(--space-8) 0;
-  border-right: 1px solid var(--color-border-subtle);
-  position: relative;
-}
-
-.step:last-child {
-  border-right: none;
-}
-
-@media (max-width: 860px) {
-  .step {
-    border-right: none;
-    border-bottom: 1px solid var(--color-border-subtle);
-    padding: var(--space-6) 0;
-  }
-
-  .step:last-child {
-    border-bottom: none;
-  }
-}
-
-.step .num {
-  counter-increment: step;
-  font: var(--text-code-md);
-  color: var(--color-text-muted);
-}
-
-.step .num::before {
-  content: "0" counter(step);
-  margin-right: var(--space-2);
-  color: var(--color-text-link);
-}
-
-.step h3 {
-  font: var(--text-title-md);
-  margin: var(--space-2) 0;
-}
-
-.step p {
-  font: var(--text-body-sm);
+.term-basis {
+  margin-top: var(--space-3);
+  font: var(--text-caption-sm);
   color: var(--color-text-muted);
 }
 

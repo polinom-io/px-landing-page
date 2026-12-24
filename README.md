@@ -89,9 +89,11 @@ Supported languages: English (`src/i18n/en.json`) and Spanish
   `src/pages/es/index.astro`), both rendering the shared `HomePage.astro`
   with a different `lang` prop. No client-side fetch or DOM-swapping: the
   right language is in the HTML on first byte.
-- The header's language pill is a plain `<a>` to the other locale's URL
-  (`otherLang()` in `src/i18n/ui.ts` picks it), with a flag (🇺🇸/🇪🇸) next to
-  the code.
+- The header's language switch is the px-ds `LanguageToggle`, a plain `<a>`
+  to the same page in the other locale (`otherLang()` in `src/i18n/ui.ts`
+  picks it) with `lang` and `hreflang` set. It shows the target's code
+  ("EN"/"ES") and is read as the code plus the language's own name ("ES,
+  Español"). It has no flag: a flag stands for a country, not a language.
 - Components call `t("some.key")` (from `useTranslations(lang)`) for scalar
   strings, or `useDictionary(lang)` directly for structured/list data
   (`services.terms`, `process.steps`, `approach.card`, `stats.items`).

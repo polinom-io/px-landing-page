@@ -1,4 +1,5 @@
 ---
+import { LanguageToggle, SkipLink } from "@polinom-io/px-ds-react";
 import { otherLang } from "../i18n/ui";
 import Wordmark from "./Wordmark.astro";
 
@@ -11,7 +12,8 @@ interface Props {
 
 const { lang, t, translationHref } = Astro.props;
 const target = otherLang(lang);
-const flags: Record<string, string> = { en: "🇺🇸", es: "🇪🇸" };
+// Each language is named in itself, since the link leads to a page in that language.
+const languageNames: Record<string, string> = { en: "English", es: "Español" };
 
 // Default locale ("en") lives at the site root; "es" lives under /es/.
 const targetHref = translationHref ?? (target === "en" ? "/" : `/${target}/`);
@@ -21,7 +23,7 @@ const onHome = Astro.url.pathname === homeHref;
 const sectionHref = (id: string): string => (onHome ? `#${id}` : `${homeHref}#${id}`);
 ---
 
-<a class="skip-link" href="#top">{t("a11y.skipToContent")}</a>
+<SkipLink href="#top">{t("a11y.skipToContent")}</SkipLink>
 <header class="site">
   <div class="wrap nav">
     <Wordmark href={homeHref} />
@@ -33,9 +35,9 @@ const sectionHref = (id: string): string => (onHome ? `#${id}` : `${homeHref}#${
       <a href={lang === "en" ? "/blog/" : `/${lang}/blog/`}>{t("nav.blog")}</a>
     </nav>
     <div class="toggle-group">
-      <a class="lang-toggle" href={targetHref} aria-label={`${target.toUpperCase()}, ${t("lang.switchLabel")}`}>
-        <span class="lang-flag" aria-hidden="true">{flags[target]}</span>{target.toUpperCase()}
-      </a>
+      <LanguageToggle href={targetHref} lang={target} name={languageNames[target]}>
+        {target.toUpperCase()}
+      </LanguageToggle>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label={t("theme.toggleLabel")}>
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>

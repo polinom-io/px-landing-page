@@ -1,4 +1,5 @@
 ---
+import { SectionHead, Steps } from "@polinom-io/px-ds-react";
 import { useDictionary } from "../i18n/ui";
 
 interface Props {
@@ -7,24 +8,14 @@ interface Props {
 }
 
 const { lang, t } = Astro.props;
-const steps = useDictionary(lang).process.steps;
+const steps = useDictionary(lang).process.steps.map(({ title, body }) => ({ title, text: body }));
 ---
 
 <section id="process">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">{t("process.eyebrow")}</span>
-      <h2>{t("process.h2")}</h2>
-      <p>{t("process.p")}</p>
+      <SectionHead eyebrow={t("process.eyebrow")} title={t("process.h2")} lead={t("process.p")} />
     </div>
-    <div class="process-list">
-      {steps.map((step) => (
-        <div class="step">
-          <div class="num">{step.num}</div>
-          <h3>{step.title}</h3>
-          <p>{step.body}</p>
-        </div>
-      ))}
-    </div>
+    <Steps items={steps} label={t("process.eyebrow")} layout="row" />
   </div>
 </section>
