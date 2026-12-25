@@ -67,6 +67,18 @@ for (const { label, lang, home, path, heading, footerLabel } of PAGES) {
       await expect(policy).toContainText(/local storage|almacenamiento local/i);
     });
 
+    test("states the legal basis and retention of each activity (#20)", async ({ page }) => {
+      await page.goto(path);
+      const basis = page.locator("main p", { hasText: /legal basis|base legal/i });
+      await expect(basis).toHaveCount(1);
+      await expect(basis).not.toContainText("[[TODO");
+      await expect(basis).toContainText(/pre-contractual|precontractuales/i);
+      await expect(basis).toContainText(/legitimate interest|interés legítimo/i);
+      await expect(basis).toContainText(/2 years|2 años/);
+      await expect(basis).toContainText(/30 minutes|30 minutos/);
+      await expect(basis).toContainText(/local storage|almacenamiento local/i);
+    });
+
     test("states the policy version", async ({ page }) => {
       await page.goto(path);
       await expect(page.locator("main")).toContainText(/Version 2|Versión 2/);

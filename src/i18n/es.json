@@ -110,7 +110,7 @@
     "h2Email": "Correo electrónico",
     "pEmail": "Si nos escribes a hello@polinom.io o privacy@polinom.io, guardamos esa correspondencia para responderte y, cuando corresponda, hacer seguimiento sobre un posible proyecto. Nuestro correo funciona sobre Google Workspace. No agregamos tu correo a ninguna lista de marketing sin preguntarte antes.",
     "h2Basis": "Base legal y conservación",
-    "pBasis": "[[TODO: base legal y plazo de conservación de cada actividad, px-landing-page#20]]",
+    "pBasis": "Cada actividad descrita tiene su propia base legal y plazo de conservación. Correo: tratamos tus mensajes para adoptar las medidas precontractuales que nos pides o, en su defecto, por nuestro interés legítimo en responderte; los conservamos por 2 años desde el último contacto o, si da lugar a un proyecto, mientras este dure y luego por los plazos que exijan las leyes tributarias y comerciales. Alojamiento y entrega: GitHub y Cloudflare tratan los datos de las solicitudes por el interés legítimo en entregar el sitio y protegerlo; no recibimos esos registros, y cada proveedor los conserva por el plazo que indica su política. La cookie cf_clearance se basa en el mismo interés legítimo en la seguridad y expira a los 30 minutos. Tu preferencia de modo claro u oscuro queda en el almacenamiento local de tu navegador, así que no la tratamos; se mantiene hasta que borres los datos de tu navegador.",
     "h2Transfers": "Transferencias internacionales",
     "pTransfers": "GitHub, Cloudflare y Google tratan estos datos en servidores fuera de Chile, incluidos Estados Unidos. [[TODO: nivel de protección de cada destino y garantías usadas]]",
     "h2Security": "Seguridad",
