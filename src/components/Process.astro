@@ -16,6 +16,6 @@ const steps = useDictionary(lang).process.steps.map(({ title, body }) => ({ titl
     <div class="section-head">
       <SectionHead eyebrow={t("process.eyebrow")} title={t("process.h2")} lead={t("process.p")} />
     </div>
-    <Steps items={steps} label={t("process.eyebrow")} layout="row" />
+    <Steps items={steps} label={t("process.eyebrow")} layout="row" divided />
   </div>
 </section>
