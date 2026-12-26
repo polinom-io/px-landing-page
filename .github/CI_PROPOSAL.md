@@ -36,7 +36,8 @@ GitHub Pages once the Astro build produces `dist/`.
    render time — `useTranslations()`'s `t()` throws on a key missing from
    both the active language and the English fallback).
 5. **`pnpm build`** — the actual Astro static build.
-6. **HTML5 validation** (`html5validator`) — run against the *built* output
+6. **HTML5 validation** (`pnpm check-html`, html-validate with the rules in
+   `.htmlvalidate.json`) — run against the *built* output
    in `dist/`, not the source `.astro` files, so it's checking exactly what
    would ship.
 

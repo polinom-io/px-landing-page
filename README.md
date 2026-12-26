@@ -61,6 +61,7 @@ pnpm dev          # http://localhost:4321, live reload
 pnpm build        # outputs static site to dist/
 pnpm preview      # serve the dist/ build locally
 pnpm check        # Astro/TypeScript diagnostics
+pnpm check-html   # validate the HTML in dist/ (run pnpm build first)
 ```
 
 ## Design
