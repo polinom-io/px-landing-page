@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.5.0](https://github.com/polinom-io/px-landing-page/compare/v1.4.0...v1.5.0) (2026-12-26)
+
+
+### Features
+
+* **ui:** divide the process steps with px-ds dividers ([#99](https://github.com/polinom-io/px-landing-page/issues/99)) ([30418b2](https://github.com/polinom-io/px-landing-page/commit/30418b2108b30b5420dac7de7ddbc11c75701ca6))
+* **ui:** use the px-ds ThemeToggle without React in the browser ([#101](https://github.com/polinom-io/px-landing-page/issues/101)) ([882fd03](https://github.com/polinom-io/px-landing-page/commit/882fd038c31b5f4b1ea2adb7ba7b70785fe10ef3))
+
+
+### Bug Fixes
+
+* **deps:** move css-what to 8.1.0 and semver to 7.8.6 ([#96](https://github.com/polinom-io/px-landing-page/issues/96)) ([4682561](https://github.com/polinom-io/px-landing-page/commit/4682561b4aeec2a25a7a91e80bf45fb15fb7a6d0))
+
 ## [1.4.0](https://github.com/polinom-io/px-landing-page/compare/v1.3.0...v1.4.0) (2026-12-24)
 
 
