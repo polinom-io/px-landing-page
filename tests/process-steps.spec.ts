@@ -26,6 +26,11 @@ for (const { path, label, titles } of LOCALES) {
       }
     });
 
+    test("divides the steps with px-ds dividers", async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator("#process ol.px-steps.px-steps--divided")).toHaveCount(1);
+    });
+
     test("keeps no local step markup", async ({ page }) => {
       await page.goto(path);
       await expect(page.locator("#process .process-list, #process .step")).toHaveCount(0);
@@ -42,4 +47,16 @@ test("the steps sit side by side at 1280px and stack on a phone", async ({ page 
 
   await page.setViewportSize({ width: 390, height: 844 });
   expect(new Set(await tops()).size).toBe(4);
+});
+
+test("from 768px the dividers are vertical lines between the steps", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  const items = page.locator("#process .px-steps__item");
+  const leftBorder = (index: number) =>
+    items.nth(index).evaluate((item) => getComputedStyle(item).borderLeftStyle);
+  expect(await leftBorder(0)).toBe("none");
+  for (const index of [1, 2, 3]) {
+    expect(await leftBorder(index)).toBe("solid");
+  }
 });
