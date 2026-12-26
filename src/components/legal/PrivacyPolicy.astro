@@ -11,7 +11,20 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const privacyPath = (locale: string): string => (locale === "en" ? "/privacy/" : `/${locale}/privacy/`);
-const sections = ["Hosting", "Email", "Rights", "Contact"] as const;
+const sections = [
+  "Controller",
+  "Hosting",
+  "Cookies",
+  "Email",
+  "Basis",
+  "Transfers",
+  "Security",
+  "Rights",
+  "Contact",
+] as const;
+const EMAIL_PATTERN = /([a-z]+@polinom\.io)/;
+const withEmailLinks = (text: string): Array<{ text: string; isEmail: boolean }> =>
+  text.split(EMAIL_PATTERN).map((part) => ({ text: part, isEmail: EMAIL_PATTERN.test(part) }));
 const hostingPolicies = [
   {
     labelKey: "privacy.linkGithub",
@@ -32,7 +45,11 @@ const hostingPolicies = [
         sections.map((section) => (
           <>
             <h2>{t(`privacy.h2${section}`)}</h2>
-            <p>{t(`privacy.p${section}`)}</p>
+            <p>
+              {withEmailLinks(t(`privacy.p${section}`)).map(({ text, isEmail }) =>
+                isEmail ? <a href={`mailto:${text}`}>{text}</a> : text,
+              )}
+            </p>
             {section === "Hosting" && (
               <ul>
                 {hostingPolicies.map(({ labelKey, href }) => (
