@@ -1,0 +1,13 @@
+{
+  "$schema": "https://html-validate.org/schemas/config.json",
+  "root": true,
+  "extends": ["html-validate:standard"],
+  "rules": {
+    "empty-title": "error",
+    "hidden-focusable": "error",
+    "input-missing-label": "error",
+    "missing-doctype": "error",
+    "no-missing-references": "error",
+    "wcag/h37": "error"
+  }
+}

@@ -82,11 +82,8 @@ jobs:
       - name: Build the site
         run: pnpm build
 
-      - name: Install HTML validator
-        run: pip install html5validator==0.4.2
-
       - name: Validate built HTML against the HTML5 spec
-        run: html5validator --root dist --match "*.html"
+        run: pnpm check-html
 
       - name: Upload Playwright report on failure
         if: failure()

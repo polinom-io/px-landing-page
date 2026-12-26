@@ -53,6 +53,8 @@ Read on demand, when the trigger applies:
 
 3.1.5 Content and style checks: `pnpm check-locales`, `pnpm check-i18n-keys`, `pnpm check-design-tokens`.
 
+3.1.6 Built HTML: `pnpm check-html`, after `pnpm build` (html-validate, rules in `.htmlvalidate.json`).
+
 ## 4. Architecture
 
 4.1 `src/pages/` holds the routes: English at `/`, Spanish under `/es/`, each rendering shared components with a `lang` prop.
