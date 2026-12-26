@@ -18,7 +18,7 @@ jobs:
     permissions:
       contents: read
       packages: read # @polinom-io/px-ds-react from GitHub Packages; required by ci-node
-    uses: polinom-io/px-workflows-public/.github/workflows/ci-node.yml@1d35983694bb29097da9629d750ebd44e7973b07 # v0.21.0
+    uses: polinom-io/px-workflows-public/.github/workflows/ci-node.yml@d20d5636275fd861f448c41011040c01ab7704b4 # v0.26.0
     with:
       typecheck-script: check
       lint-script: ""
@@ -29,7 +29,7 @@ jobs:
   gitignore:
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/gitignore-check.yml@1d35983694bb29097da9629d750ebd44e7973b07 # v0.21.0
+    uses: polinom-io/px-workflows-public/.github/workflows/gitignore-check.yml@d20d5636275fd861f448c41011040c01ab7704b4 # v0.26.0
 
   validate:
     name: Validate types, locale files, build, and HTML
@@ -104,7 +104,7 @@ jobs:
     if: always()
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/gate.yml@1d35983694bb29097da9629d750ebd44e7973b07 # v0.21.0
+    uses: polinom-io/px-workflows-public/.github/workflows/gate.yml@d20d5636275fd861f448c41011040c01ab7704b4 # v0.26.0
     with:
       results: ${{ toJSON(needs) }}
       allow-skipped: node
