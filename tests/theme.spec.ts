@@ -28,19 +28,22 @@ test.describe("Mode toggle", () => {
     expect(scheme).toBe("dark");
   });
 
-  test("toggling back to the system scheme drops the override", async ({ page }) => {
+  test("a press sets the opposite of the mode shown and stores it", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/");
-    const toggle = page.locator("#themeToggle");
+    const toggle = page.locator("header button.px-themetoggle");
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
 
     await toggle.click();
     await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
     expect(await page.evaluate(() => localStorage.getItem("px-mode"))).toBe("dark");
 
     await toggle.click();
-    await expect(page.locator("html")).not.toHaveAttribute("data-mode", /.*/);
+    await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "px");
-    expect(await page.evaluate(() => localStorage.getItem("px-mode"))).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem("px-mode"))).toBe("light");
   });
 
   test("an override is kept when the system scheme later matches it", async ({ page }) => {
@@ -58,5 +61,31 @@ test.describe("Mode toggle", () => {
     await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
     const scheme = await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
     expect(scheme).toBe("light");
+  });
+});
+
+test.describe("px-ds ThemeToggle", () => {
+  for (const { path, label } of [
+    { path: "/", label: "Dark mode" },
+    { path: "/es/", label: "Modo oscuro" },
+  ]) {
+    test(`${path} renders one px-ds ThemeToggle named "${label}"`, async ({ page }) => {
+      await page.goto(path);
+      const toggle = page.locator("header button.px-themetoggle[data-script='px-mode']");
+      await expect(toggle).toHaveCount(1);
+      await expect(toggle).toHaveAccessibleName(label);
+    });
+  }
+
+  test("shows the system scheme as pressed on a dark system", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/");
+    await expect(page.locator("header button.px-themetoggle")).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("runs without React in the browser and keeps no local toggle", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("header astro-island")).toHaveCount(0);
+    await expect(page.locator("#themeToggle, .theme-toggle")).toHaveCount(0);
   });
 });

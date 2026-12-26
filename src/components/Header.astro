@@ -1,5 +1,5 @@
 ---
-import { LanguageToggle, SkipLink } from "@polinom-io/px-ds-react";
+import { LanguageToggle, SkipLink, ThemeToggle, themeToggleScript } from "@polinom-io/px-ds-react";
 import { otherLang } from "../i18n/ui";
 import Wordmark from "./Wordmark.astro";
 
@@ -38,42 +38,9 @@ const sectionHref = (id: string): string => (onHome ? `#${id}` : `${homeHref}#${
       <LanguageToggle href={targetHref} lang={target} name={languageNames[target]}>
         {target.toUpperCase()}
       </LanguageToggle>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label={t("theme.toggleLabel")}>
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
-      </button>
+      <ThemeToggle hydrate={false} label={t("theme.toggleLabel")} />
     </div>
   </div>
 </header>
 
-<script>
-  const root = document.documentElement;
-  const toggle = document.getElementById("themeToggle");
-  const KEY = "px-mode";
-  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-
-  // Two states: follow the system (nothing stored) or an explicit override of the opposite scheme.
-  // The mode lives on data-mode; data-theme stays "px" (the px-ds brand theme).
-  const apply = (value: string | null) => {
-    if (value === "light" || value === "dark") root.setAttribute("data-mode", value);
-    else root.removeAttribute("data-mode");
-  };
-
-  toggle?.addEventListener("click", () => {
-    const current = root.getAttribute("data-mode");
-    const renderedDark = current ? current === "dark" : systemDark.matches;
-    const target = renderedDark ? "light" : "dark";
-    // Back to the system scheme: drop the override instead of pinning it.
-    const stored = (target === "dark") === systemDark.matches ? null : target;
-    apply(stored);
-    try {
-      if (stored) localStorage.setItem(KEY, stored);
-      else localStorage.removeItem(KEY);
-    } catch (e) {}
-  });
-
-  // Keep tabs in sync when the override changes elsewhere.
-  window.addEventListener("storage", (event) => {
-    if (event.key === KEY) apply(event.newValue);
-  });
-</script>
+<script is:inline set:html={themeToggleScript} />
