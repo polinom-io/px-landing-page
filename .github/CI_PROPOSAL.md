@@ -15,9 +15,9 @@ GitHub Pages once the Astro build produces `dist/`.
 
 1. **`pnpm check`** (`astro check`) — TypeScript/Astro diagnostics. This
    is also what catches structural mismatches in the data accessed directly
-   off `useDictionary()` (`services.terms`, `process.steps`,
+   off `getDictionary()` (`services.terms`, `process.steps`,
    `approach.card`, `stats.items`) — that data isn't string-keyed, so it
-   can't be grepped, but `useDictionary()`'s return type comes straight from
+   can't be grepped, but `getDictionary()`'s return type comes straight from
    the `en.json`/`es.json` imports, so a shape mismatch between the two
    locale files fails the build here.
 2. **`pnpm test`** (Playwright, `tests/`) — real rendered-layout checks that
@@ -33,7 +33,7 @@ GitHub Pages once the Astro build produces `dist/`.
 4. **`scripts/check_i18n_keys.py`** — extracts every key referenced via a
    `t("...")` call anywhere in `src/**/*.astro` and fails if any of them
    aren't defined in `src/i18n/en.json` (a typo'd key otherwise throws at
-   render time — `useTranslations()`'s `t()` throws on a key missing from
+   render time — `getTranslations()`'s `t()` throws on a key missing from
    both the active language and the English fallback).
 5. **`pnpm build`** — the actual Astro static build.
 6. **HTML5 validation** (`pnpm check-html`, html-validate with the rules in

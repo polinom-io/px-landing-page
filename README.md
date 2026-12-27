@@ -18,7 +18,7 @@ src/
                           Process, Stats, Contact, Footer) + Header + HomePage
   i18n/
     en.json, es.json      Translation strings (nested JSON, one file per language)
-    ui.ts                 useTranslations(lang) / useDictionary(lang) helpers
+    ui.ts                 getTranslations(lang) / getDictionary(lang) helpers
   pages/
     index.astro            English — served at /
     es/index.astro         Spanish — served at /es/
@@ -95,8 +95,8 @@ Supported languages: English (`src/i18n/en.json`) and Spanish
   picks it) with `lang` and `hreflang` set. It shows the target's code
   ("EN"/"ES") and is read as the code plus the language's own name ("ES,
   Español"). It has no flag: a flag stands for a country, not a language.
-- Components call `t("some.key")` (from `useTranslations(lang)`) for scalar
-  strings, or `useDictionary(lang)` directly for structured/list data
+- Components call `t("some.key")` (from `getTranslations(lang)`) for scalar
+  strings, or `getDictionary(lang)` directly for structured/list data
   (`services.terms`, `process.steps`, `approach.card`, `stats.items`).
 - `t()` falls back to the English value if a key is missing for the current
   language, so a partial translation degrades instead of breaking.
