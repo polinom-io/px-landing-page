@@ -55,6 +55,8 @@ Read on demand, when the trigger applies:
 
 3.1.6 Built HTML: `pnpm check-html`, after `pnpm build` (html-validate, rules in `.htmlvalidate.json`).
 
+3.1.7 Lint: `pnpm lint` (Biome; the rules come from `@polinom-io/biome-config`, don't relax them here).
+
 ## 4. Architecture
 
 4.1 `src/pages/` holds the routes: English at `/`, Spanish under `/es/`, each rendering shared components with a `lang` prop.

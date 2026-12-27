@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { boundingBoxOf } from "./support/boundingBoxOf";
 
 /**
  * Regression coverage for a real bug: `.nav { padding: 1.1rem 0 }` and
@@ -38,14 +39,12 @@ for (const { label: pageLabel, path } of PAGES) {
         const wordmark = page.locator(".wordmark").first();
         const toggleGroup = page.locator(".toggle-group");
 
-        const wordmarkBox = await wordmark.boundingBox();
-        const toggleBox = await toggleGroup.boundingBox();
-        expect(wordmarkBox).not.toBeNull();
-        expect(toggleBox).not.toBeNull();
+        const wordmarkBox = await boundingBoxOf(wordmark);
+        const toggleBox = await boundingBoxOf(toggleGroup);
 
-        expect(wordmarkBox!.x).toBeGreaterThanOrEqual(MIN_HEADER_INSET_PX);
+        expect(wordmarkBox.x).toBeGreaterThanOrEqual(MIN_HEADER_INSET_PX);
 
-        const toggleRightInset = width - (toggleBox!.x + toggleBox!.width);
+        const toggleRightInset = width - (toggleBox.x + toggleBox.width);
         expect(toggleRightInset).toBeGreaterThanOrEqual(MIN_HEADER_INSET_PX);
       });
     }

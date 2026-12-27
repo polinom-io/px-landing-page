@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { boundingBoxOf } from "./support/boundingBoxOf";
 
 // px-landing-page#43: each Services card shows its own polynomial with the
 // px-ds Formula component. The card exponent is only the card's order.
@@ -67,11 +68,11 @@ test("on a phone, each right-hand side wraps in its own column, right of the equ
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/es/");
   for (const formula of await page.locator("#services .px-formula").all()) {
-    const lhs = (await formula.locator(".px-formula__lhs").boundingBox())!;
-    const equals = (await formula.locator(".px-formula__equals").boundingBox())!;
+    const lhs = await boundingBoxOf(formula.locator(".px-formula__lhs"));
+    const equals = await boundingBoxOf(formula.locator(".px-formula__equals"));
     expect(lhs.x + lhs.width).toBeLessThanOrEqual(equals.x);
     for (const part of await formula.locator(".px-formula__part").all()) {
-      const box = (await part.boundingBox())!;
+      const box = await boundingBoxOf(part);
       expect(box.x).toBeGreaterThanOrEqual(equals.x + equals.width);
     }
   }

@@ -78,6 +78,13 @@ a {
   gap: var(--space-2);
 }
 
+/* ---------- Links and focus: before the header, whose link rules are more specific ---------- */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
 /* ---------- Header ---------- */
 header.site {
   position: sticky;
@@ -145,8 +152,8 @@ nav.links a {
   transition: color var(--motion-duration-fast) var(--motion-easing-enter);
 }
 
-nav.links a:hover,
-nav.links a:focus-visible {
+.links a:hover,
+.links a:focus-visible {
   color: var(--color-text-link);
 }
 
@@ -155,12 +162,6 @@ nav.links a:focus-visible {
   align-items: center;
   gap: var(--space-2);
   margin-left: var(--space-6);
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 2px;
 }
 
 @media (max-width: 720px) {
@@ -376,12 +377,12 @@ section.alt {
   gap: var(--space-2);
 }
 
-.contact-details a {
+.contact-panel .contact-details a {
   color: var(--color-text-link);
   text-decoration: none;
 }
 
-.contact-details a:hover {
+.contact-panel .contact-details a:hover {
   color: var(--color-text-link-hover);
   text-decoration: underline;
 }

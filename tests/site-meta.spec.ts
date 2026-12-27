@@ -11,21 +11,27 @@ async function headHref(page: Page, selector: string): Promise<string | null> {
   return page.locator(`head ${selector}`).getAttribute("href");
 }
 
+async function requiredHref(page: Page, selector: string): Promise<string> {
+  const href = await headHref(page, selector);
+  if (href === null) throw new Error(`no href on ${selector}`);
+  return href;
+}
+
 for (const { label, path, lang } of PAGES) {
   test.describe(`Head metadata — ${label}`, () => {
     test("links the px-ds favicon set, served first-party", async ({ page, request }) => {
       await page.goto(path);
-      const light = await headHref(page, 'link[rel="icon"][type="image/svg+xml"][media="(prefers-color-scheme: light)"]');
-      const dark = await headHref(page, 'link[rel="icon"][type="image/svg+xml"][media="(prefers-color-scheme: dark)"]');
-      const png = await headHref(page, 'link[rel="icon"][type="image/png"]');
-      const touch = await headHref(page, 'link[rel="apple-touch-icon"]');
+      const light = await requiredHref(page, 'link[rel="icon"][type="image/svg+xml"][media="(prefers-color-scheme: light)"]');
+      const dark = await requiredHref(page, 'link[rel="icon"][type="image/svg+xml"][media="(prefers-color-scheme: dark)"]');
+      const png = await requiredHref(page, 'link[rel="icon"][type="image/png"]');
+      const touch = await requiredHref(page, 'link[rel="apple-touch-icon"]');
       expect(light).toMatch(/px-favicon-light\.[\w-]*\.?svg(\?[\w-]*)?$/);
       expect(dark).toMatch(/px-favicon\.[\w-]*\.?svg(\?[\w-]*)?$/);
       expect(png).toMatch(/px-profile-400\.[\w-]*\.?png(\?[\w-]*)?$/);
       expect(touch).toBe(png);
       for (const href of [light, dark, png]) {
-        expect(href!.startsWith("/"), `${href} is a same-origin path`).toBe(true);
-        expect((await request.get(href!)).status()).toBe(200);
+        expect(href.startsWith("/"), `${href} is a same-origin path`).toBe(true);
+        expect((await request.get(href)).status()).toBe(200);
       }
     });
 

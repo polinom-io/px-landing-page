@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { boundingBoxOf } from "./support/boundingBoxOf";
 
 // The Process section lists its steps with the px-ds Steps component, side by side from 768px.
 const LOCALES = [
@@ -42,7 +43,7 @@ test("the steps sit side by side at 1280px and stack on a phone", async ({ page 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
   const items = page.locator("#process .px-steps__item");
-  const tops = async () => Promise.all((await items.all()).map(async (item) => (await item.boundingBox())!.y));
+  const tops = async () => Promise.all((await items.all()).map(async (item) => (await boundingBoxOf(item)).y));
   expect(new Set(await tops()).size).toBe(1);
 
   await page.setViewportSize({ width: 390, height: 844 });

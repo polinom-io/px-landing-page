@@ -21,7 +21,7 @@ jobs:
     uses: polinom-io/px-workflows-public/.github/workflows/ci-node.yml@d20d5636275fd861f448c41011040c01ab7704b4 # v0.26.0
     with:
       typecheck-script: check
-      lint-script: ""
+      lint-script: lint
       test-script: "" # Playwright needs browsers; it runs in the validate job
       build-script: build
       github-packages: true

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { boundingBoxOf } from "./support/boundingBoxOf";
 
 for (const path of ["/", "/es/"]) {
   test.describe(`px-ds components — ${path}`, () => {
@@ -25,11 +26,10 @@ test("the curve's end dot stays inside the viewport", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
   const dot = page.locator(".px-curve circle").last();
-  const box = await dot.boundingBox();
-  expect(box).not.toBeNull();
+  const box = await boundingBoxOf(dot);
   // px-ds draws the end dot at cx=1196 r=4.5 in a 1200-wide viewBox, so at full
   // bleed it reaches ~0.5px past the edge; anything beyond 1px is a real clip.
-  expect(box!.x + box!.width).toBeLessThanOrEqual(1281);
+  expect(box.x + box.width).toBeLessThanOrEqual(1281);
 });
 
 test.describe("Service cards with links", () => {
@@ -62,7 +62,9 @@ test.describe("Calls to action use the px-ds Button", () => {
       await page.goto(path);
       const classes = await page.locator(selector).evaluateAll((links) => links.map((link) => link.className));
       expect(classes).toHaveLength(variants.length);
-      variants.forEach((variant, index) => expect(classes[index]).toContain(`px-btn--${variant}`));
+      variants.forEach((variant, index) => {
+        expect(classes[index]).toContain(`px-btn--${variant}`);
+      });
     });
   }
 

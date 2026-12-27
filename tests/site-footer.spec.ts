@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { boundingBoxOf } from "./support/boundingBoxOf";
 
 // The footer is the px-ds SiteFooter, contained in the content width, on the page surface.
 const LOCALES = [
@@ -42,6 +43,6 @@ test("the footer content lines up with the page column on a wide screen", async 
   const columnLeft = await page.locator(".wrap").first().evaluate((el) => {
     return el.getBoundingClientRect().left + parseFloat(getComputedStyle(el).paddingLeft);
   });
-  const brandLeft = (await page.locator(".px-sitefooter__brand").boundingBox())!.x;
+  const brandLeft = (await boundingBoxOf(page.locator(".px-sitefooter__brand"))).x;
   expect(brandLeft).toBe(columnLeft);
 });
