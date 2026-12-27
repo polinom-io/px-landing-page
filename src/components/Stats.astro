@@ -1,13 +1,13 @@
 ---
 import { Stat } from "@polinom-io/px-ds-react";
-import { useDictionary } from "../i18n/ui";
+import { getDictionary } from "../i18n/ui";
 
 interface Props {
   lang: string;
 }
 
 const { lang } = Astro.props;
-const { lead, items } = useDictionary(lang).stats;
+const { lead, items } = getDictionary(lang).stats;
 ---
 
 <section class="alt">

@@ -3,10 +3,10 @@
 src/i18n/en.json.
 
 This only covers scalar lookups via the t() helper. Structured/list data
-accessed directly off useDictionary() (services.terms, process.steps,
+accessed directly off getDictionary() (services.terms, process.steps,
 approach.card, stats.items) isn't string-keyed, so it can't be grepped the
 same way — that's covered instead by TypeScript via `astro check`, since
-useDictionary()'s return type comes straight from the en.json/es.json
+getDictionary()'s return type comes straight from the en.json/es.json
 imports: a shape mismatch between the two locale files fails the build.
 """
 import json

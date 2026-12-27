@@ -61,7 +61,7 @@ Read on demand, when the trigger applies:
 
 4.2 `src/components/` holds one Astro component per home section, plus the header, footer, blog and legal pages. UI pieces come from `@polinom-io/px-ds-react` and render to static HTML; no React runtime ships to the browser unless a component is hydrated.
 
-4.3 `src/i18n/en.json` and `es.json` hold every string; `src/i18n/ui.ts` gives `t()` and `useDictionary()`.
+4.3 `src/i18n/en.json` and `es.json` hold every string; `src/i18n/ui.ts` gives `t()` and `getDictionary()`.
 
 4.4 `src/styles/global.css` holds the site's own styles, built only from px-ds tokens.
 

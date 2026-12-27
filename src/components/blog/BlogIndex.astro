@@ -3,7 +3,7 @@ import { SectionHead } from "@polinom-io/px-ds-react";
 import Layout from "../../layouts/Layout.astro";
 import Header from "../Header.astro";
 import Footer from "../Footer.astro";
-import { useTranslations } from "../../i18n/ui";
+import { getTranslations } from "../../i18n/ui";
 import {
   blogIndexPath,
   formatPostDate,
@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const t = useTranslations(lang);
+const t = getTranslations(lang);
 const posts = await getPublishedPosts(lang);
 ---
 

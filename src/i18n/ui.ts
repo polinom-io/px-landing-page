@@ -23,7 +23,7 @@ function get(obj: unknown, path: string): unknown {
 }
 
 /** Returns a translator for `lang`, falling back to English for any missing key. */
-export function useTranslations(lang: string) {
+export function getTranslations(lang: string) {
   const dict = dictionaries[lang as Lang] ?? dictionaries[defaultLang];
 
   return function t(key: string): string {
@@ -36,7 +36,7 @@ export function useTranslations(lang: string) {
 }
 
 /** Returns the raw dictionary object for `lang` — for list data (services.terms, etc). */
-export function useDictionary(lang: string) {
+export function getDictionary(lang: string) {
   return dictionaries[lang as Lang] ?? dictionaries[defaultLang];
 }
 

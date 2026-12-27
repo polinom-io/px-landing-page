@@ -2,14 +2,14 @@
 import Layout from "../../layouts/Layout.astro";
 import Header from "../Header.astro";
 import Footer from "../Footer.astro";
-import { otherLang, useTranslations } from "../../i18n/ui";
+import { otherLang, getTranslations } from "../../i18n/ui";
 
 interface Props {
   lang: "en" | "es";
 }
 
 const { lang } = Astro.props;
-const t = useTranslations(lang);
+const t = getTranslations(lang);
 const privacyPath = (locale: string): string => (locale === "en" ? "/privacy/" : `/${locale}/privacy/`);
 const sections = ["Hosting", "Email", "Rights", "Contact"] as const;
 const hostingPolicies = [

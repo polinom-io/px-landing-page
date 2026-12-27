@@ -4,7 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import Header from "../Header.astro";
 import Footer from "../Footer.astro";
 import InlineCode from "./InlineCode.astro";
-import { useTranslations } from "../../i18n/ui";
+import { getTranslations } from "../../i18n/ui";
 import { blogIndexPath, findTranslation, formatPostDate, postPath, type BlogPost } from "../../lib/blog-posts";
 
 interface Props {
@@ -13,7 +13,7 @@ interface Props {
 
 const { post } = Astro.props;
 const lang = post.data.locale;
-const t = useTranslations(lang);
+const t = getTranslations(lang);
 const translation = await findTranslation(post);
 const { Content } = await render(post);
 ---
