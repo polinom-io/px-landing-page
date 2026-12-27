@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/polinom-io/px-landing-page/compare/v1.5.0...v1.5.1) (2026-12-27)
+
+
+### Performance
+
+* inline the styles and preload the text font ([#104](https://github.com/polinom-io/px-landing-page/issues/104)) ([6c274b0](https://github.com/polinom-io/px-landing-page/commit/6c274b08394289eb6c85881ce7ed951cdd49d755))
+
 ## [1.5.0](https://github.com/polinom-io/px-landing-page/compare/v1.4.0...v1.5.0) (2026-12-26)
 
 
