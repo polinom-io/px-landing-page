@@ -13,7 +13,7 @@ export default defineConfig({
     },
   },
   // One small stylesheet, inlined in each page: the first paint needs no extra
-  // request, and the page still fits in the first round trip (13 KB gzip at most).
+  // request, and the page still fits in the first round trip (about 14 KB gzip).
   build: { inlineStylesheets: "always" },
   // No syntax highlighting: Shiki writes theme colours inline, outside px-ds.
   // Code blocks are styled only with px-ds tokens (see .blog-post pre).
