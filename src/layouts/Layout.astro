@@ -4,6 +4,8 @@ import "@polinom-io/px-ds-react/tokens.css";
 import "@polinom-io/px-ds-react/styles.css";
 import "../styles/global.css";
 import { themeInitScript } from "@polinom-io/px-ds-react";
+// The same file as the @font-face in tokens.css, so the build gives both one URL.
+import textFont from "@polinom-io/px-ds-react/fonts/AtkinsonHyperlegibleNext-Var.woff2?url&no-inline";
 // Icons and the social image come unchanged from the pinned px-ds package and
 // are served first-party (px-ds logos/NOTICE.txt: never edit or resize them).
 import faviconOnDark from "@polinom-io/px-ds-react/logos/px/px-favicon.svg?url&no-inline";
@@ -38,6 +40,8 @@ const ogImageURL = new URL(socialImage, Astro.site);
     <meta name="color-scheme" content="light dark" />
     <!-- Apply a stored mode override before first paint to avoid a flash of the wrong mode. -->
     <script is:inline set:html={themeInitScript} />
+    <!-- Only the text font: it sets most of the first screen; more preloads would compete with it. -->
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
