@@ -387,21 +387,7 @@ section.alt {
   text-decoration: underline;
 }
 
-/* ---------- Not found, blog and legal pages ---------- */
-.not-found {
-  padding-block: var(--space-24);
-  text-align: center;
-}
-
-.not-found h1 {
-  font: var(--text-heading-lg);
-  margin-bottom: var(--space-4);
-}
-
-.not-found p {
-  margin-bottom: var(--space-8);
-}
-
+/* ---------- Blog and legal pages ---------- */
 .blog,
 .legal {
   padding-block: var(--space-12) var(--space-16);
