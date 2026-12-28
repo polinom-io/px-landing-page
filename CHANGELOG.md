@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.0](https://github.com/polinom-io/px-landing-page/compare/v1.6.0...v1.7.0) (2026-12-28)
+
+
+### Features
+
+* **ui:** use the px-ds ArticleCard on the blog index ([#115](https://github.com/polinom-io/px-landing-page/issues/115)) ([29bd591](https://github.com/polinom-io/px-landing-page/commit/29bd591b637440614bb0d54ec8cffb422b760c99))
+* **ui:** use the px-ds EmptyState on the not-found page ([#113](https://github.com/polinom-io/px-landing-page/issues/113)) ([b396cfd](https://github.com/polinom-io/px-landing-page/commit/b396cfdd8a6d34312bd3a297dd0f83ededecb401))
+
 ## [1.6.0](https://github.com/polinom-io/px-landing-page/compare/v1.5.1...v1.6.0) (2026-12-28)
 
 
