@@ -10,7 +10,7 @@ The public website of Polinom.io (polinom.io): a static Astro site in English an
 Always loaded (read them first if your harness has not):
 
 1. `.ai/global.md`
-2. `.ai/engineering/engineering.md`
+2. `.ai/engineering/development-workflow.md`
 
 Read on demand, when the trigger applies:
 
