@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.0](https://github.com/polinom-io/px-landing-page/compare/v1.5.1...v1.6.0) (2026-12-28)
+
+
+### Features
+
+* **ui:** use the px-ds SiteFooter ([#110](https://github.com/polinom-io/px-landing-page/issues/110)) ([45b6e83](https://github.com/polinom-io/px-landing-page/commit/45b6e83c3966bdc55d41462b4f3de1c9032952bd))
+
+
+### Build and Dependencies
+
+* **deps:** upgrade px-ds-react to 1.14.0 ([#108](https://github.com/polinom-io/px-landing-page/issues/108)) ([1882a05](https://github.com/polinom-io/px-landing-page/commit/1882a0535edc6d9cbf0afd8c308aa5703d7663da))
+
 ## [1.5.1](https://github.com/polinom-io/px-landing-page/compare/v1.5.0...v1.5.1) (2026-12-27)
 
 
