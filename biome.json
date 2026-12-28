@@ -1,0 +1,7 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"extends": ["@polinom-io/biome-config/biome"],
+	"html": {
+		"experimentalFullSupportEnabled": true
+	}
+}

@@ -19,7 +19,9 @@ for (const path of PAGES) {
       // Text a sighted user reads, without decorative aria-hidden parts (the flag).
       const visibleText = await control.evaluate((element) => {
         const clone = element.cloneNode(true) as HTMLElement;
-        clone.querySelectorAll("[aria-hidden='true']").forEach((hidden) => hidden.remove());
+        clone.querySelectorAll("[aria-hidden='true']").forEach((hidden) => {
+          hidden.remove();
+        });
         return (clone.textContent ?? "").replace(/\s+/g, " ").trim();
       });
       if (visibleText === "") continue;
