@@ -55,7 +55,7 @@ test.describe("Calls to action use the px-ds Button", () => {
     { path: "/", selector: ".hero .cta-row a", variants: ["primary", "secondary"] },
     { path: "/es/", selector: ".hero .cta-row a", variants: ["primary", "secondary"] },
     { path: "/", selector: "#contact a.px-btn", variants: ["primary"] },
-    { path: "/404.html", selector: ".not-found a.px-btn", variants: ["primary"] },
+    { path: "/404.html", selector: ".px-emptystate a.px-btn", variants: ["primary"] },
   ];
   for (const { path, selector, variants } of CASES) {
     test(`${selector} on ${path} renders px-ds Button links`, async ({ page }) => {
