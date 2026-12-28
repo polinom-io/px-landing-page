@@ -1,5 +1,5 @@
 ---
-import { SectionHead } from "@polinom-io/px-ds-react";
+import { ArticleCard, SectionHead } from "@polinom-io/px-ds-react";
 import Layout from "../../layouts/Layout.astro";
 import Header from "../Header.astro";
 import Footer from "../Footer.astro";
@@ -32,13 +32,12 @@ const posts = await getPublishedPosts(lang);
     <div class="blog-list">
       {
         posts.map((post) => (
-          <a class="blog-card" href={postPath(post)}>
-            <time class="eyebrow" datetime={post.data.pubDate.toISOString()}>
-              {formatPostDate(post.data.pubDate, lang)}
-            </time>
-            <h2>{post.data.title}</h2>
-            <p>{post.data.description}</p>
-          </a>
+          <ArticleCard
+            title={post.data.title}
+            href={postPath(post)}
+            date={{ iso: post.data.pubDate.toISOString().slice(0, 10), label: formatPostDate(post.data.pubDate, lang) }}
+            excerpt={post.data.description}
+          />
         ))
       }
     </div>
