@@ -30,3 +30,12 @@ Planned initiatives, pilots and ideas for this repo. Rules: `.ai/engineering/dev
 Status: idea. Tracking: none yet.
 
 1.1 Scope: drop the `css-select@6>css-what` and `svgo@4>css-what` overrides from `pnpm-workspace.yaml` (added in #96) once css-select and svgo accept css-what 8 in their own ranges.
+
+## 2. Complete the privacy policy for Ley 21.719
+
+Status: active. Tracking: [#117](https://github.com/polinom-io/px-landing-page/issues/117). Priority: high.
+Blocked by: define the controller details, legal basis, retention periods and data subject rights, context owner, 2026-12-28.
+
+2.1 Scope: controller identity (#19), legal basis and retention (#20), rights and complaint channel (#21), in both languages.
+
+2.2 After #40 merges: move the policy to MDX (#41).
