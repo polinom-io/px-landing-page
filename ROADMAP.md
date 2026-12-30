@@ -34,7 +34,7 @@ Status: idea. Tracking: none yet.
 ## 2. Complete the privacy policy for Ley 21.719
 
 Status: active. Tracking: [#117](https://github.com/polinom-io/px-landing-page/issues/117). Priority: high.
-Blocked by: define the controller details, legal basis, retention periods and data subject rights, context owner, 2026-12-28.
+Blocked by: define the legal basis, retention periods and transfer safeguards, context owner, 2026-12-28.
 
 2.1 Scope: controller identity (#19), legal basis and retention (#20), rights and complaint channel (#21), in both languages.
 
