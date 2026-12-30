@@ -39,3 +39,9 @@ Blocked by: define the legal basis, retention periods and transfer safeguards, c
 2.1 Scope: controller identity (#19), legal basis and retention (#20), rights and complaint channel (#21), in both languages.
 
 2.2 After #40 merges: move the policy to MDX (#41).
+
+## 3. Fix the Safari repaint of a pinned light mode
+
+Status: planned. Tracking: [#121](https://github.com/polinom-io/px-landing-page/issues/121). Priority: low.
+
+3.1 Scope: reproduce Safari repainting a pinned light mode as dark on a dark system, find whether the cause is in this site or in px-ds, and fix it.
