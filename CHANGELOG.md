@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.1](https://github.com/polinom-io/px-landing-page/compare/v1.8.0...v1.8.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **privacy:** identify the controller and list data subject rights ([#127](https://github.com/polinom-io/px-landing-page/issues/127)) ([f874516](https://github.com/polinom-io/px-landing-page/commit/f8745167e12164c25a6161a952c5e982e86ecf26))
+
 ## [1.8.0](https://github.com/polinom-io/px-landing-page/compare/v1.7.0...v1.8.0) (2026-12-30)
 
 
