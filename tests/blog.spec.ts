@@ -41,7 +41,7 @@ for (const blog of BLOGS) {
     test("index is reachable from the navigation", async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto(blog.home);
-      await page.locator(`nav.links a[href="${blog.index}"]`).click();
+      await page.locator(`a.px-siteheader__link[href="${blog.index}"]`).click();
       await expect(page).toHaveURL(new RegExp(`${blog.index}$`));
     });
 
@@ -68,7 +68,7 @@ for (const blog of BLOGS) {
 
     test("nav section links go back to the home sections", async ({ page }) => {
       await page.goto(blog.index);
-      await expect(page.locator(`nav.links a[href="${blog.home}#services"]`)).toHaveCount(1);
+      await expect(page.locator(`a.px-siteheader__link[href="${blog.home}#services"]`)).toHaveCount(1);
     });
   });
 }

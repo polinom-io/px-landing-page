@@ -11,7 +11,9 @@
     "services": "Servicios",
     "process": "Proceso",
     "contact": "Contacto",
-    "blog": "Blog"
+    "blog": "Blog",
+    "label": "Principal",
+    "menu": "Menú"
   },
   "theme": {
     "toggleLabel": "Modo oscuro"

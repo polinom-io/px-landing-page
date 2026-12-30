@@ -5,7 +5,7 @@
  *
  * Breakpoints (custom properties can't be used in @media conditions):
  *   560px  one-column service cards
- *   720px  nav links hide; two-column stats
+ *   720px  two-column stats
  *   860px  approach and process stack
  *   980px  two-column service cards
  */
@@ -18,7 +18,6 @@
   --layout-measure-cta: 14ch;
   --layout-grid-cell: 56px;
   --layout-grid-line: 1px;
-  --layout-header-blur: 10px;
 }
 /* layout-tokens:end */
 
@@ -78,31 +77,14 @@ a {
   gap: var(--space-2);
 }
 
-/* ---------- Links and focus: before the header, whose link rules are more specific ---------- */
+/* ---------- Focus ---------- */
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 
-/* ---------- Header ---------- */
-header.site {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  backdrop-filter: blur(var(--layout-header-blur));
-  background: color-mix(in srgb, var(--color-surface-page) 85%, transparent);
-  border-bottom: 1px solid var(--color-border-subtle);
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: var(--space-4);
-  padding-bottom: var(--space-4);
-}
-
+/* ---------- Header: px-ds SiteHeader; only the wordmark is local ---------- */
 .wordmark {
   display: flex;
   align-items: center;
@@ -136,37 +118,6 @@ header.site {
 
   :root:not([data-mode="light"]) .wordmark__logo--on-dark {
     display: block;
-  }
-}
-
-nav.links {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-}
-
-nav.links a {
-  font: var(--text-body-sm);
-  text-decoration: none;
-  color: var(--color-text-muted);
-  transition: color var(--motion-duration-fast) var(--motion-easing-enter);
-}
-
-.links a:hover,
-.links a:focus-visible {
-  color: var(--color-text-link);
-}
-
-.toggle-group {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-left: var(--space-6);
-}
-
-@media (max-width: 720px) {
-  nav.links {
-    display: none;
   }
 }
 
@@ -377,12 +328,12 @@ section.alt {
   gap: var(--space-2);
 }
 
-.contact-panel .contact-details a {
+.contact-details a {
   color: var(--color-text-link);
   text-decoration: none;
 }
 
-.contact-panel .contact-details a:hover {
+.contact-details a:hover {
   color: var(--color-text-link-hover);
   text-decoration: underline;
 }
