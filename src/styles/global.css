@@ -15,7 +15,6 @@
   --layout-measure-text: 42rem;
   --layout-measure-lede: 56ch;
   --layout-measure-dek: 52ch;
-  --layout-measure-cta: 14ch;
   --layout-grid-cell: 56px;
   --layout-grid-line: 1px;
 }
@@ -298,44 +297,6 @@ section.alt {
   .stats-row {
     grid-template-columns: 1fr;
   }
-}
-
-/* ---------- Contact ---------- */
-.contact-panel {
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-xl);
-  padding: var(--space-12);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-8);
-  flex-wrap: wrap;
-  box-shadow: var(--shadow-3);
-}
-
-.contact-panel h2 {
-  font: var(--text-heading-lg);
-  letter-spacing: var(--text-heading-lg-tracking);
-  max-width: var(--layout-measure-cta);
-}
-
-.contact-details {
-  font: var(--text-code-md);
-  color: var(--color-text-muted);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.contact-details a {
-  color: var(--color-text-link);
-  text-decoration: none;
-}
-
-.contact-details a:hover {
-  color: var(--color-text-link-hover);
-  text-decoration: underline;
 }
 
 /* ---------- Blog and legal pages ---------- */
