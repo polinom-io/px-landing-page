@@ -46,17 +46,13 @@ the organization's token policy. CI and deploy write the workflow's
 in the package's "Manage Actions access" settings.
 
 Reading packages needs the `read:packages` scope on your GitHub CLI token.
-Grant it only for the command that installs, and remove it right after, even
-if the install fails (the `;`); the second removal retries a failed one. Then
-check with `gh auth status` that the scope is gone:
+If `gh auth status` does not list it, add it once with
+`gh auth refresh -h github.com -s read:packages`.
 
 ```bash
 # once: append the line //npm.pkg.github.com/:_authToken=${NPM_TOKEN} to ~/.npmrc
 # same for pnpm add / update:
-gh auth refresh -h github.com -s read:packages \
-  && NPM_TOKEN="$(gh auth token)" pnpm install; \
-  gh auth refresh -h github.com -r read:packages \
-  || gh auth refresh -h github.com -r read:packages
+NPM_TOKEN="$(gh auth token)" pnpm install
 pnpm dev          # http://localhost:4321, live reload
 pnpm build        # outputs static site to dist/
 pnpm preview      # serve the dist/ build locally
@@ -177,8 +173,6 @@ reusable workflows, pinned to a release by commit SHA.
 Pull requests to `main` must pass the required checks and get a code owner
 review before they merge. Pull requests opened by release-please skip the
 shared checks unless a person pushes to them.
-[`.github/CI_PROPOSAL.md`](.github/CI_PROPOSAL.md) keeps the original
-proposal and its rationale.
 
 ## Versioning
 
