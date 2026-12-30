@@ -1,5 +1,5 @@
 ---
-import { Button } from "@polinom-io/px-ds-react";
+import { ContactPanel } from "@polinom-io/px-ds-react";
 
 interface Props {
   t: (key: string) => string;
@@ -10,13 +10,12 @@ const { t } = Astro.props;
 
 <section id="contact">
   <div class="wrap">
-    <div class="contact-panel">
-      <h2>{t("contact.h2")}</h2>
-      <div class="contact-details">
-        <a href="mailto:hello@polinom.io">hello@polinom.io</a>
-        <span>{t("contact.note")}</span>
-      </div>
-      <Button href="mailto:hello@polinom.io" variant="primary" size="lg">{t("hero.ctaPrimary")}</Button>
-    </div>
+    <ContactPanel
+      title={t("contact.h2")}
+      email="hello@polinom.io"
+      note={t("contact.note")}
+      actionLabel={t("hero.ctaPrimary")}
+      actionHref="mailto:hello@polinom.io"
+    />
   </div>
 </section>
