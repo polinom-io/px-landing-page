@@ -2,7 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 
 // The header and footer show the px-ds horizontal logo: the "-light" file on
 // light backgrounds, the other on dark ones. Exactly one is visible per mode.
-const AREAS = ["header.site", "footer"] as const;
+const AREAS = ["header.px-siteheader", "footer"] as const;
 
 async function visibleLogoSources(page: Page, area: string): Promise<string[]> {
   const logos = page.locator(`${area} .wordmark img`);

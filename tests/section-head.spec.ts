@@ -57,7 +57,7 @@ for (const viewport of VIEWPORTS) {
         w.lastY = scrollY;
         return (w.still ?? 0) > 5;
       }, undefined, { polling: 50 });
-      const headerBottom = await page.locator("header.site").evaluate((el) => el.getBoundingClientRect().bottom);
+      const headerBottom = await page.locator("header.px-siteheader").evaluate((el) => el.getBoundingClientRect().bottom);
       const firstLine = page.locator(`#${id} .px-sectionhead__eyebrow, #${id} h2`).first();
       const top = await firstLine.evaluate((el) => el.getBoundingClientRect().top);
       expect(top).toBeGreaterThanOrEqual(headerBottom);

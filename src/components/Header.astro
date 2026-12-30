@@ -1,5 +1,12 @@
 ---
-import { LanguageToggle, SkipLink, ThemeToggle, themeToggleScript } from "@polinom-io/px-ds-react";
+import {
+  LanguageToggle,
+  SiteHeader,
+  SkipLink,
+  siteHeaderScript,
+  ThemeToggle,
+  themeToggleScript,
+} from "@polinom-io/px-ds-react";
 import { otherLang } from "../i18n/ui";
 import Wordmark from "./Wordmark.astro";
 
@@ -21,26 +28,21 @@ const homeHref = lang === "en" ? "/" : `/${lang}/`;
 // Section anchors must point at the home page so they work from any page.
 const onHome = Astro.url.pathname === homeHref;
 const sectionHref = (id: string): string => (onHome ? `#${id}` : `${homeHref}#${id}`);
+const blogHref = `${homeHref}blog/`;
+const links = [
+  ...["approach", "services", "process", "contact"].map((id) => ({ label: t(`nav.${id}`), href: sectionHref(id) })),
+  { label: t("nav.blog"), href: blogHref, current: Astro.url.pathname === blogHref },
+];
 ---
 
 <SkipLink href="#top">{t("a11y.skipToContent")}</SkipLink>
-<header class="site">
-  <div class="wrap nav">
-    <Wordmark href={homeHref} />
-    <nav class="links">
-      <a href={sectionHref("approach")}>{t("nav.approach")}</a>
-      <a href={sectionHref("services")}>{t("nav.services")}</a>
-      <a href={sectionHref("process")}>{t("nav.process")}</a>
-      <a href={sectionHref("contact")}>{t("nav.contact")}</a>
-      <a href={lang === "en" ? "/blog/" : `/${lang}/blog/`}>{t("nav.blog")}</a>
-    </nav>
-    <div class="toggle-group">
-      <LanguageToggle href={targetHref} lang={target} name={languageNames[target]}>
-        {target.toUpperCase()}
-      </LanguageToggle>
-      <ThemeToggle hydrate={false} label={t("theme.toggleLabel")} />
-    </div>
-  </div>
-</header>
+<SiteHeader contained surface="page" hydrate={false} links={links} navLabel={t("nav.label")} menuLabel={t("nav.menu")}>
+  <Wordmark slot="brand" href={homeHref} />
+  <LanguageToggle slot="actions" href={targetHref} lang={target} name={languageNames[target]}>
+    {target.toUpperCase()}
+  </LanguageToggle>
+  <ThemeToggle slot="actions" hydrate={false} label={t("theme.toggleLabel")} />
+</SiteHeader>
 
+<script is:inline set:html={siteHeaderScript} />
 <script is:inline set:html={themeToggleScript} />

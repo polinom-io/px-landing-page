@@ -212,8 +212,8 @@ importers:
         specifier: 0.1.1
         version: 0.1.1(@biomejs/biome@2.6.12)
       '@polinom-io/px-ds-react':
-        specifier: 1.14.0
-        version: 1.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.18.0
+        version: 1.18.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -798,8 +798,8 @@ packages:
     peerDependencies:
       '@biomejs/biome': '>=2.6.8 <3'
 
-  '@polinom-io/px-ds-react@1.14.0':
-    resolution: {integrity: sha512-GzoM6nynzdBybsp0Ec4v8sl+W5CXR2qNkWLzwOtMt2hjBPDpK7Xlztv38No8PfPDJJXvgmkNQXoci6vif1MeeA==, tarball: https://npm.pkg.github.com/download/@polinom-io/px-ds-react/1.14.0/513f5877f1b581f2da0e3bcc295cac1528f2f17e}
+  '@polinom-io/px-ds-react@1.18.0':
+    resolution: {integrity: sha512-BLUC0uHo0E0vNU+dwLVRMSom228jo5bAa6XAcTetIyPhk/ryM2z5zVXYPIFqZu3tCzJcemF9+v5lNsVJUPu6DQ==, tarball: https://npm.pkg.github.com/download/@polinom-io/px-ds-react/1.18.0/d6dc373a0d998afbc30d55593d78b604226c826a}
     engines: {node: '>=22'}
     peerDependencies:
       react: '>=18.3 <20'
@@ -2677,7 +2677,7 @@ snapshots:
     dependencies:
       '@biomejs/biome': 2.6.12
 
-  '@polinom-io/px-ds-react@1.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@polinom-io/px-ds-react@1.18.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)

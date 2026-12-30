@@ -1,23 +1,13 @@
 import { test, expect } from "@playwright/test";
 import { boundingBoxOf } from "./support/boundingBoxOf";
 
-/**
- * Regression coverage for a real bug: `.nav { padding: 1.1rem 0 }` and
- * `.wrap { padding: 0 2rem }` both apply to the header element
- * (class="wrap nav"). Because they have equal specificity and `.nav` is
- * declared later, its `0` horizontal padding silently won the cascade,
- * leaving the header flush against the viewport edge on every screen
- * narrower than ~1184px — which is every phone and most laptop windows.
- * It went unnoticed because `.wrap`'s max-width (now the px-ds --container-max, 1200px) auto-centering
- * happens to create a lookalike gutter on wide viewports.
- */
-
+// The wordmark and the page controls keep a gutter from the viewport edge at narrow widths.
 const PAGES = [
   { label: "English", path: "/" },
   { label: "Spanish", path: "/es/" },
 ];
 
-// A phone-sized viewport (no wider than the `nav.links` breakpoint at 720px)
+// A phone-sized viewport (below the SiteHeader's 768px breakpoint)
 // and a viewport just under the site's 1200px content max-width, to confirm
 // the fix holds generally rather than at one specific pixel width.
 const NARROW_VIEWPORTS = [
@@ -30,17 +20,17 @@ const MIN_HEADER_INSET_PX = 16;
 for (const { label: pageLabel, path } of PAGES) {
   test.describe(`Header spacing — ${pageLabel}`, () => {
     for (const { label: viewportLabel, width, height } of NARROW_VIEWPORTS) {
-      test(`wordmark and toggle group keep a margin from the viewport edge (${viewportLabel}, ${width}px)`, async ({
+      test(`wordmark and header actions keep a margin from the viewport edge (${viewportLabel}, ${width}px)`, async ({
         page,
       }) => {
         await page.setViewportSize({ width, height });
         await page.goto(path);
 
         const wordmark = page.locator(".wordmark").first();
-        const toggleGroup = page.locator(".toggle-group");
+        const actions = page.locator(".px-siteheader__actions");
 
         const wordmarkBox = await boundingBoxOf(wordmark);
-        const toggleBox = await boundingBoxOf(toggleGroup);
+        const toggleBox = await boundingBoxOf(actions);
 
         expect(wordmarkBox.x).toBeGreaterThanOrEqual(MIN_HEADER_INSET_PX);
 
@@ -61,13 +51,13 @@ for (const { label: pageLabel, path } of PAGES) {
       expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
     });
 
-    test("nav links collapse below 720px but header controls stay reachable", async ({
+    test("nav links collapse on a phone but header controls stay reachable", async ({
       page,
     }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(path);
 
-      await expect(page.locator("nav.links")).toBeHidden();
+      await expect(page.locator(".px-siteheader__nav")).toBeHidden();
       await expect(page.locator("a.px-langtoggle")).toBeVisible();
       await expect(page.locator("header button.px-themetoggle")).toBeVisible();
     });
