@@ -30,7 +30,10 @@
 	},
 	"extraKnownMarketplaces": {
 		"googlechrome": {
-			"source": { "source": "github", "repo": "GoogleChrome/modern-web-guidance" }
+			"source": {
+				"source": "github",
+				"repo": "GoogleChrome/modern-web-guidance"
+			}
 		}
 	}
 }

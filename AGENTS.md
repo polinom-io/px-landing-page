@@ -34,8 +34,6 @@ Read on demand, when the trigger applies:
 18. `.ai/engineering/setup.md`: before creating a repo, changing its standard files (README, `.gitignore`, CODEOWNERS, AGENTS.md, `.ai/`), setting up commit signing or using Claude Code in an IDE.
 19. `.ai/engineering/ci-cd.md`: before adding or changing a workflow, a required check, a runner, a git hook, a release setup or a package.
 20. `.ai/engineering/roadmap.md`: before adding or changing a roadmap item, a status, a priority or a `blocked` label, and before choosing the next task.
-21. `.ai/intents/px-ds-adoption/intent.md`: no trigger yet; read it when its title applies.
-22. `.ai/intents/px-ds-adoption/units.md`: no trigger yet; read it when its title applies.
 <!-- px-ai-index:end -->
 
 ## 2. Agent autonomy
