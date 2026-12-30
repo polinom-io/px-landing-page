@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.0](https://github.com/polinom-io/px-landing-page/compare/v1.7.0...v1.8.0) (2026-12-30)
+
+
+### Features
+
+* **ui:** use the px-ds ContactPanel ([#123](https://github.com/polinom-io/px-landing-page/issues/123)) ([8a39c28](https://github.com/polinom-io/px-landing-page/commit/8a39c28062187d363a65b75fa45421d20773022a))
+* **ui:** use the px-ds SiteHeader ([#120](https://github.com/polinom-io/px-landing-page/issues/120)) ([307459e](https://github.com/polinom-io/px-landing-page/commit/307459e39366c4f9e3743a3a52aa347db293eac6))
+
 ## [1.7.0](https://github.com/polinom-io/px-landing-page/compare/v1.6.0...v1.7.0) (2026-12-28)
 
 
