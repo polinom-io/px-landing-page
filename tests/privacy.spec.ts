@@ -72,6 +72,21 @@ for (const { label, lang, home, path, heading, footerLabel } of PAGES) {
       await expect(page.locator("main")).toContainText(/outside Chile|fuera de Chile/);
     });
 
+    test("describes the email provider generically", async ({ page }) => {
+      await page.goto(path);
+      const policy = page.locator("main");
+      await expect(policy).not.toContainText(/google/i);
+      await expect(policy).toContainText(/cloud email provider|proveedor de correo en la nube/);
+    });
+
+    test("states encryption and DNSSEC without version numbers", async ({ page }) => {
+      await page.goto(path);
+      const policy = page.locator("main");
+      await expect(policy).not.toContainText(/TLS 1\.\d/);
+      await expect(policy).toContainText(/HTTPS/);
+      await expect(policy).toContainText(/DNSSEC/);
+    });
+
     test("states the policy version", async ({ page }) => {
       await page.goto(path);
       await expect(page.locator("main")).toContainText(/Version 2|Versión 2/);
