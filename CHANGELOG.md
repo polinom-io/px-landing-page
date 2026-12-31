@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.2](https://github.com/polinom-io/px-landing-page/compare/v1.8.1...v1.8.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **privacy:** describe the email provider and encryption generically ([#133](https://github.com/polinom-io/px-landing-page/issues/133)) ([a796a52](https://github.com/polinom-io/px-landing-page/commit/a796a526d2403c343ef2621a820db4cb3d9e3755))
+
 ## [1.8.1](https://github.com/polinom-io/px-landing-page/compare/v1.8.0...v1.8.1) (2026-12-30)
 
 

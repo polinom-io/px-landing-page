@@ -2,7 +2,7 @@
   "name": "px-landing-page",
   "private": true,
   "type": "module",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=26"
